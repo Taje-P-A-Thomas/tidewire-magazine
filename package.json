@@ -1,7 +1,7 @@
 {
   "name": "tidewire-magazine",
   "version": "1.0.0",
-  "description": "A blank template to get started with Payload 3.0",
+  "description": "Tidewire: a concept Caribbean tech and culture magazine. Headless Payload CMS + custom Next.js front end. By Taje Thomas.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -12,14 +12,16 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
-    "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
-    "test": "pnpm run test:int && pnpm run test:e2e",
-    "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
-    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
+    "start": "cross-env NODE_OPTIONS=--no-deprecation next start"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/live-preview-react": "^3.97.0",
     "@payloadcms/next": "3.97.0",
     "@payloadcms/richtext-lexical": "3.97.0",
+    "@payloadcms/storage-vercel-blob": "^3.97.0",
     "@payloadcms/ui": "3.97.0",
     "cross-env": "^7.0.3",
     "dotenv": "16.4.7",
@@ -28,34 +30,19 @@
     "payload": "3.97.0",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "sharp": "0.35.4",
-    "@payloadcms/db-postgres": "3.97.0"
+    "sharp": "0.35.4"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0",
-    "@testing-library/react": "16.3.0",
     "@types/node": "22.19.9",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "4.5.2",
     "eslint": "^9.16.0",
     "eslint-config-next": "16.4.6",
-    "jsdom": "28.0.0",
     "prettier": "^3.4.2",
     "tsx": "4.23.15",
-    "typescript": "5.7.3",
-    "vite-tsconfig-paths": "6.0.5",
-    "vitest": "4.0.18"
+    "typescript": "5.7.3"
   },
   "engines": {
-    "node": "^22.23.5 || ^24.22.3 || >=26.13.1",
-    "pnpm": "^9 || ^10 || ^11"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "sharp",
-      "esbuild",
-      "unrs-resolver"
-    ]
+    "node": ">=22"
   }
 }

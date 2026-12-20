@@ -1,18 +1,95 @@
 import React from 'react'
+import Link from 'next/link'
+import type { Metadata, Viewport } from 'next'
+import { draftMode } from 'next/headers'
+import '@fontsource-variable/fraunces'
+import '@fontsource-variable/inter'
 import './styles.css'
+import { getCategories, getSite } from '@/lib/queries'
+import Ticker from '@/components/Ticker'
+import ThemeToggle from '@/components/ThemeToggle'
 
-export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+export const metadata: Metadata = {
+  title: { default: 'Tidewire — Caribbean tech & culture', template: '%s · Tidewire' },
+  description:
+    'Tidewire is a concept magazine about Caribbean technology and culture: a headless CMS (Payload) with a custom Next.js front end, built by Taje Thomas.',
 }
 
-export default async function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props
+export const viewport: Viewport = { themeColor: '#f6f3ec' }
 
+const themeScript = `try{var t=localStorage.getItem('tw-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}`
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [categories, site, draft] = await Promise.all([getCategories(), getSite(), draftMode()])
+  const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Jamaica' })
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
-        <main>{children}</main>
+        <a href="#main" className="skip">
+          Skip to content
+        </a>
+        {draft.isEnabled && (
+          <div className="draft-bar">
+            Preview mode: you’re seeing unpublished changes. <a href="/api/exit-preview">Exit preview</a>
+          </div>
+        )}
+        <header className="site-header">
+          <div className="topline wrap">
+            <span>{today}</span>
+            <span className="topline-right">
+              <Link href="/search" className="icon-btn" aria-label="Search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              </Link>
+              <ThemeToggle />
+              <Link href="/admin" className="pill pill-ghost">
+                Newsroom
+              </Link>
+            </span>
+          </div>
+          <div className="masthead wrap">
+            <Link href="/" className="logo" aria-label="Tidewire home">
+              Tide<span>wire</span>
+            </Link>
+            <p className="tagline">{site.tagline}</p>
+          </div>
+          <nav className="sections wrap" aria-label="Sections">
+            <Link href="/">Top stories</Link>
+            {categories.map((c) => (
+              <Link key={c.id} href={`/section/${c.slug}`} style={{ ['--accent' as string]: c.color }}>
+                {c.name}
+              </Link>
+            ))}
+          </nav>
+          <Ticker items={(site.ticker || []).map((t) => t.text)} />
+        </header>
+        <main id="main">{children}</main>
+        <footer className="site-footer">
+          <div className="wrap footer-grid">
+            <div>
+              <p className="logo logo-sm">
+                Tide<span>wire</span>
+              </p>
+              <p className="muted">
+                A concept magazine. Tidewire, its writers and the companies in its stories are fictional. Designed and built by Taje Thomas.
+              </p>
+            </div>
+            <div>
+              <p className="footer-h">Sections</p>
+              {categories.map((c) => (
+                <Link key={c.id} href={`/section/${c.slug}`}>
+                  {c.name}
+                </Link>
+              ))}
+            </div>
+            <div>
+              <p className="footer-h">How it’s built</p>
+              <p className="muted">Payload CMS 3 (headless) · Next.js 16 · PostgreSQL on Neon · on-demand revalidation · Vercel</p>
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   )
