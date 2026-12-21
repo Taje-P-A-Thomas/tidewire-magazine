@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { slugField, revalidateSite } from '../lib/fields'
-import { lexicalToPlain } from '../lib/text'
+import { lexicalToPlain, readMinutesFor } from '../lib/text'
 
 const siteUrl = () => process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
 
@@ -30,7 +30,7 @@ export const Articles: CollectionConfig = {
     beforeChange: [
       ({ data }) => {
         const words = lexicalToPlain(data?.content).split(/\s+/).filter(Boolean).length
-        return { ...data, readMinutes: Math.max(1, Math.round(words / 220)) }
+        return { ...data, readMinutes: readMinutesFor(words) }
       },
     ],
     afterChange: [revalidateSite],

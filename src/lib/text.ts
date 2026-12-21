@@ -13,3 +13,6 @@ export function lexicalToPlain(value: unknown): string {
   walk(root)
   return out.join('').replace(/\s+/g, ' ').trim()
 }
+
+// Reading time at about 200 words a minute, rounded up.
+export const readMinutesFor = (words: number) => Math.max(1, Math.ceil(words / 200))

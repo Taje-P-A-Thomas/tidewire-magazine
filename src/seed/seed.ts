@@ -2,7 +2,8 @@ import type { Payload } from 'payload'
 import { authors, articles, categories, ticker } from './data'
 import { toLexical } from './lexical'
 import { extra } from './extra'
-import { lexicalToPlain } from '../lib/text'
+import { sql } from '@payloadcms/db-postgres'
+import { lexicalToPlain, readMinutesFor } from '../lib/text'
 
 // Fill an empty database with the sample magazine. Safe to call on every
 // start: it does nothing once any category exists.
@@ -74,7 +75,21 @@ async function refreshSampleStories(payload: Payload) {
       })
       payload.logger.info(`Refreshed sample story: ${a.slug}`)
     }
+    await fixReadTimes(payload)
   } catch (e) {
     payload.logger.warn({ msg: 'Sample story refresh skipped', err: e })
+  }
+}
+
+// Keep every story's reading time in step with the current formula, without
+// touching its edit history (a plain column update, no new version).
+async function fixReadTimes(payload: Payload) {
+  const all = (await payload.find({ collection: 'articles', limit: 500, depth: 0, overrideAccess: true, draft: false })).docs
+  const db = (payload.db as unknown as { drizzle: { execute: (q: unknown) => Promise<unknown> } }).drizzle
+  for (const doc of all) {
+    const want = readMinutesFor(lexicalToPlain(doc.content).split(/\s+/).filter(Boolean).length)
+    if (doc.readMinutes !== want) {
+      await db.execute(sql`update "articles" set "read_minutes" = ${want} where "id" = ${Number(doc.id)}`)
+    }
   }
 }
