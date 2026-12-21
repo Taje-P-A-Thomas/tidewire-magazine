@@ -8,8 +8,8 @@
 - **Editorial workflow.** Drafts with autosave, version history (20 per story), roles (editor-in-chief, editor, writer) enforced by access control, and visitors only ever see published stories.
 - **Live preview.** Editors see the real article page update as they type, on phone and laptop sizes, through Next.js draft mode.
 - **Instant publishing on a cached site.** Pages are statically generated and revalidated on demand: publishing in the CMS refreshes the public pages within seconds.
-- **Generated cover art.** Every story gets a unique SVG cover drawn from its slug and coloured by its section, so the magazine looks finished with no photo library. Photo uploads switch on when a Vercel Blob token is added.
-- **Reader features.** Breaking ticker, lead story, section pages, writer pages, search, "Most read" from a real view counter, reading progress bar, drop caps and pull quotes, share button, and dark mode.
+- **Generated cover art.** Every story gets a unique SVG cover drawn from its slug and coloured by its section, so the magazine looks finished with no photo library. Editors can also upload a real cover photo, stored in Vercel Blob (on in the live demo).
+- **Reader features.** Breaking ticker, lead story, section pages, writer pages, search, "Most read" from a real view counter, reading progress bar, drop caps and pull quotes, share button, dark mode, **save for later** (a reading list kept in the browser, at `/saved`) and **listen** (the story read aloud with the browser's own speech voice, with pause and resume). Sample stories run to a full two-minute read.
 - **Safe public demo.** Editor sign-up is closed unless the email is listed in `EDITOR_EMAILS`, so nobody can claim the admin first.
 
 ## Stack

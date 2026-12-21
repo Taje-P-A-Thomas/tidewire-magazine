@@ -5,7 +5,7 @@ import { useState } from 'react'
 export default function ShareBar({ title }: { title: string }) {
   const [copied, setCopied] = useState(false)
   return (
-    <div className="share">
+    <div className="share-wrap">
       <button
         className="pill"
         onClick={async () => {

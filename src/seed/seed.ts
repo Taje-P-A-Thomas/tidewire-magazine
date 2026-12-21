@@ -1,13 +1,15 @@
 import type { Payload } from 'payload'
 import { authors, articles, categories, ticker } from './data'
 import { toLexical } from './lexical'
+import { extra } from './extra'
+import { lexicalToPlain } from '../lib/text'
 
 // Fill an empty database with the sample magazine. Safe to call on every
 // start: it does nothing once any category exists.
 export async function seedIfEmpty(payload: Payload) {
   try {
     const existing = await payload.count({ collection: 'categories', overrideAccess: true })
-    if (existing.totalDocs > 0) return
+    if (existing.totalDocs > 0) return refreshSampleStories(payload)
   } catch (e) {
     payload.logger.warn({ msg: 'Seed check skipped', err: e })
     return
@@ -37,7 +39,7 @@ export async function seedIfEmpty(payload: Payload) {
         category: catIds[a.category] as number,
         author: authorIds[a.author] as number,
         cover: { style: a.style },
-        content: toLexical(a.body),
+        content: toLexical([...a.body, ...(extra[a.slug] || [])]),
         tags: a.tags,
         featured: Boolean(a.featured),
         views: a.views,
@@ -48,4 +50,31 @@ export async function seedIfEmpty(payload: Payload) {
   }
   await payload.updateGlobal({ slug: 'site', data: { ticker: ticker.map((text) => ({ text })) }, overrideAccess: true, context })
   payload.logger.info('Seed complete.')
+}
+
+// Second pass: give the original sample stories their full text, but only where
+// nobody has edited them since they were created.
+async function refreshSampleStories(payload: Payload) {
+  try {
+    const slugs = articles.map((a) => a.slug)
+    const docs = (await payload.find({ collection: 'articles', where: { slug: { in: slugs } }, limit: 100, depth: 0, overrideAccess: true })).docs
+    for (const a of articles) {
+      const more = extra[a.slug]
+      const doc = docs.find((d) => d.slug === a.slug)
+      if (!more || !doc) continue
+      const untouched = new Date(doc.updatedAt).getTime() - new Date(doc.createdAt).getTime() < 10 * 60 * 1000
+      const words = lexicalToPlain(doc.content).split(/\s+/).filter(Boolean).length
+      if (!untouched || words > 300) continue
+      await payload.update({
+        collection: 'articles',
+        id: doc.id,
+        overrideAccess: true,
+        context: { skipRevalidate: true },
+        data: { content: toLexical([...a.body, ...more]), _status: 'published' },
+      })
+      payload.logger.info(`Refreshed sample story: ${a.slug}`)
+    }
+  } catch (e) {
+    payload.logger.warn({ msg: 'Sample story refresh skipped', err: e })
+  }
 }

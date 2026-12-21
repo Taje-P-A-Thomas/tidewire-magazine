@@ -9,6 +9,8 @@ import ArticleCard from '@/components/ArticleCard'
 import ReadingProgress from '@/components/ReadingProgress'
 import ShareBar from '@/components/ShareBar'
 import LivePreview from '@/components/LivePreview'
+import SaveButton from '@/components/SaveButton'
+import ListenButton from '@/components/ListenButton'
 import { formatDate, initials } from '@/lib/format'
 
 export const revalidate = 300
@@ -52,7 +54,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               {a._status === 'draft' ? ' · Draft' : ''}
             </p>
           </div>
-          <ShareBar title={a.title} />
+          <div className="story-actions">
+            <ListenButton />
+            <SaveButton story={{ slug: a.slug!, title: a.title, dek: a.dek, section: a.category.name, color: a.category.color }} />
+            <ShareBar title={a.title} />
+          </div>
         </div>
       </header>
       <div className="story-cover wrap">
