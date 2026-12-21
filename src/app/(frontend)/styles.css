@@ -187,4 +187,8 @@ img, svg { display: block; max-width: 100%; }
 .saved-list li { display: flex; gap: 1.2rem; justify-content: space-between; align-items: center; padding: 1.2rem 1.4rem; border-radius: 14px; background: var(--paper-2); border-left: 4px solid var(--accent); }
 .saved-title { font-family: var(--serif); font-size: 1.4rem; font-weight: 650; }
 .saved-title:hover { color: var(--accent); }
+.saved-list li > div { display: block; min-width: 0; }
+.saved-list .kicker { display: block; margin: 0 0 .35rem; }
+.saved-list .saved-title { display: block; }
+.saved-list .muted { margin: .45rem 0 0; }
 @media (max-width: 640px) { .story-actions { margin-left: 0; width: 100%; } .saved-list li { flex-direction: column; align-items: flex-start; } }
