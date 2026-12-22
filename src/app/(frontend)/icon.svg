@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14130f"/><path d="M8 40c6-6 10-6 16 0s10 6 16 0 10-6 16 0" fill="none" stroke="#0ea5e9" stroke-width="5" stroke-linecap="round"/><text x="32" y="30" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="24" fill="#f6f3ec">T</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="104" fill="#14130f"/>
+  <text x="256" y="300" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="300" fill="#f6f3ec">T</text>
+  <path d="M92 372 C 148 328, 204 328, 256 372 S 364 416, 420 372" fill="none" stroke="#0ea5e9" stroke-width="34" stroke-linecap="round"/>
+</svg>

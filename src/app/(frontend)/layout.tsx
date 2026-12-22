@@ -10,6 +10,15 @@ import Ticker from '@/components/Ticker'
 import ThemeToggle from '@/components/ThemeToggle'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'https://tidewire-magazine.vercel.app'),
+  openGraph: {
+    siteName: 'Tidewire',
+    title: 'Tidewire — Caribbean tech & culture',
+    description: 'A concept magazine about Caribbean technology and culture, run on Payload CMS with a custom Next.js front end.',
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Tidewire logo and tagline' }],
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
   title: { default: 'Tidewire — Caribbean tech & culture', template: '%s · Tidewire' },
   description:
     'Tidewire is a concept magazine about Caribbean technology and culture: a headless CMS (Payload) with a custom Next.js front end, built by Taje Thomas.',
@@ -72,8 +81,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <footer className="site-footer">
           <div className="wrap footer-grid">
             <div>
-              <p className="logo logo-sm">
-                Tide<span>wire</span>
+              <p className="logo logo-sm logo-row">
+                <svg aria-hidden="true" viewBox="0 0 64 64" className="logo-mark">
+                  <rect width="64" height="64" rx="14" fill="#14130f" />
+                  <text x="32" y="37" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="700" fontSize="37" fill="#f6f3ec">T</text>
+                  <path d="M11.5 46.5c7-5.5 14-5.5 20.5 0s13.5 5.5 20.5 0" fill="none" stroke="#0ea5e9" strokeWidth="4.5" strokeLinecap="round" />
+                </svg>
+                <span className="logo-word">Tide<span>wire</span></span>
               </p>
               <p className="muted">
                 A concept magazine. Tidewire, its writers and the companies in its stories are fictional. Designed and built by Taje Thomas.

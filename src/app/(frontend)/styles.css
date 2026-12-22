@@ -51,6 +51,11 @@ img, svg { display: block; max-width: 100%; }
 .logo { font-family: var(--serif); font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 800; letter-spacing: -.04em; line-height: .9; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
 .logo span { font-style: italic; font-weight: 400; color: color-mix(in oklab, var(--accent), var(--mix-to) var(--ink-mix)); }
 .logo-sm { font-size: 2.2rem; margin: 0; }
+.logo-row { display: flex; align-items: center; gap: .6rem; }
+.logo-row > .logo-word { font-style: normal; font-weight: 800; color: inherit; }
+.logo-row .logo-word span { font-style: italic; font-weight: 400; color: color-mix(in oklab, var(--accent), var(--mix-to) var(--ink-mix)); }
+.logo-mark { width: 2.4rem; height: 2.4rem; flex: none; }
+[data-theme='dark'] .logo-mark rect { stroke: #3a382f; stroke-width: 2; }
 .tagline { margin: .7rem 0 0; color: var(--ink-2); font-family: var(--serif); font-style: italic; }
 .sections { display: flex; gap: 1.6rem; justify-content: center; padding: .8rem 0; overflow-x: auto; scrollbar-width: none; font-weight: 600; font-size: .92rem; }
 .sections a { position: relative; white-space: nowrap; padding: .2rem 0; }

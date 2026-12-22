@@ -22,7 +22,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = await getArticle((await params).slug)
-  return a ? { title: a.title, description: a.dek } : { title: 'Not found' }
+  return a
+    ? { title: a.title, description: a.dek, openGraph: { title: a.title, description: a.dek ?? undefined, type: 'article', images: ['/og.jpg'] } }
+    : { title: 'Not found' }
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
