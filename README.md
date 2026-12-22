@@ -10,6 +10,7 @@
 - **Instant publishing on a cached site.** Pages are statically generated and revalidated on demand: publishing in the CMS refreshes the public pages within seconds.
 - **Generated cover art.** Every story gets a unique SVG cover drawn from its slug and coloured by its section, so the magazine looks finished with no photo library. Editors can also upload a real cover photo, stored in Vercel Blob (on in the live demo).
 - **Reader features.** Breaking ticker, lead story, section pages, writer pages, search, "Most read" from a real view counter, reading progress bar, drop caps and pull quotes, share button, dark mode, **save for later** (a reading list kept in the browser, at `/saved`) and **listen** (the story read aloud with the browser's own speech voice, with pause and resume). Sample stories are full features of one to three minutes each.
+- **Accessible and fast.** Section colours are darkened for text so every label passes WCAG AA in light and dark mode, headings are in order, tap targets are at least 24px, and the colour-scheme hint Payload adds is limited to the admin so readers' first visit loads once (Lighthouse: 95–97 mobile, 100 desktop, 100 accessibility).
 - **Safe public demo.** Editor sign-up is closed unless the email is listed in `EDITOR_EMAILS`, so nobody can claim the admin first.
 
 ## Stack

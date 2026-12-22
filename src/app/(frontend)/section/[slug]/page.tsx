@@ -28,6 +28,7 @@ export default async function SectionPage({ params }: { params: Promise<{ slug: 
         <h1>{c.name}</h1>
         <p className="muted">{c.description}</p>
       </header>
+      <h2 className="sr-only">{`Latest in ${c.name}`}</h2>
       {first ? (
         <>
           <div className="section-lead">

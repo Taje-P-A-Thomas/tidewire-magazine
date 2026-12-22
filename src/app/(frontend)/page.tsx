@@ -45,7 +45,8 @@ export default async function Home() {
             </p>
           </div>
         </article>
-        <aside className="side-stack" aria-label="More top stories">
+        <aside className="side-stack" aria-labelledby="more-top">
+          <h2 id="more-top" className="sr-only">More top stories</h2>
           {side.map((a) => (
             <ArticleCard key={a.id} a={a} size="sm" />
           ))}

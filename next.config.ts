@@ -28,4 +28,16 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withPayload(nextConfig, { devBundleServerPackages: false })
+const withP = withPayload(nextConfig, { devBundleServerPackages: false })
+
+// Payload asks browsers for a colour-scheme hint with Critical-CH on every page,
+// which makes the first visit load twice. Only the admin needs it.
+export default {
+  ...withP,
+  headers: async () => {
+    const list = (await withP.headers?.()) || []
+    return list.map((h) =>
+      h.source === '/:path*' && h.headers.some((x) => x.key === 'Critical-CH') ? { ...h, source: '/admin/:path*' } : h,
+    )
+  },
+} satisfies NextConfig

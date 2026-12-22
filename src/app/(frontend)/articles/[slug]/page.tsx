@@ -42,7 +42,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <h1>{a.title}</h1>
         <p className="story-dek">{a.dek}</p>
         <div className="byline">
-          <span className="avatar" style={{ background: a.author.tone || '#0ea5e9' }}>
+          <span className="avatar" style={{ ['--tone' as string]: a.author.tone || '#0ea5e9' }}>
             {initials(a.author.name)}
           </span>
           <div>
@@ -76,7 +76,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </ul>
         )}
         <aside className="author-card">
-          <span className="avatar avatar-lg" style={{ background: a.author.tone || '#0ea5e9' }}>
+          <span className="avatar avatar-lg" style={{ ['--tone' as string]: a.author.tone || '#0ea5e9' }}>
             {initials(a.author.name)}
           </span>
           <div>

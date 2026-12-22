@@ -14,7 +14,7 @@ export default async function WriterPage({ params }: { params: Promise<{ slug: s
   return (
     <div className="wrap">
       <header className="page-head writer-head">
-        <span className="avatar avatar-xl" style={{ background: author.tone || '#0ea5e9' }}>
+        <span className="avatar avatar-xl" style={{ ['--tone' as string]: author.tone || '#0ea5e9' }}>
           {initials(author.name)}
         </span>
         <div>
@@ -26,6 +26,7 @@ export default async function WriterPage({ params }: { params: Promise<{ slug: s
           <p>{author.bio}</p>
         </div>
       </header>
+      <h2 className="sr-only">{`Stories by ${author.name}`}</h2>
       <div className="grid-3">
         {docs.map((a) => (
           <ArticleCard key={a.id} a={a} />

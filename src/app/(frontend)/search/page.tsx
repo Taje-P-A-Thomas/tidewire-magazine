@@ -31,6 +31,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           </p>
         )}
       </header>
+      <h2 className="sr-only">Results</h2>
       <div className="grid-3">
         {results.map((a) => (
           <ArticleCard key={a.id} a={a} />
