@@ -2,6 +2,8 @@
 
 **Tidewire** is a fictional Caribbean tech and culture magazine built by **Taje Thomas** to show a headless CMS with a fully custom front end. The magazine, its writers and every company in its stories are made up.
 
+**Live demo:** https://tidewire-magazine.vercel.app (the newsroom has a one-tap demo sign-in at /admin)
+
 ## What it shows
 
 - **Headless CMS, self-hosted.** Payload CMS 3 runs inside the same Next.js app. Editors work at `/admin`; the public site reads content through Payload's Local API, and the same content is available over REST (`/api/articles`) and GraphQL (`/api/graphql`).
