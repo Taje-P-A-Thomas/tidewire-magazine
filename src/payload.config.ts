@@ -25,6 +25,11 @@ export default buildConfig({
     user: Users.slug,
     meta: { titleSuffix: ' · Tidewire newsroom' },
     importMap: { baseDir: path.resolve(dirname) },
+    components: {
+      header: ['/components/admin/DemoBanner'],
+      beforeLogin: ['/components/admin/LoginNotice'],
+      afterLogin: ['/components/admin/LoginExtras'],
+    },
     livePreview: {
       collections: ['articles'],
       breakpoints: [

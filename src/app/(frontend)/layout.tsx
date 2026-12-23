@@ -104,6 +104,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <div>
               <p className="footer-h">How it’s built</p>
               <p className="muted">Payload CMS 3 (headless) · Next.js 16 · PostgreSQL on Neon · on-demand revalidation · Vercel</p>
+              <form method="post" action="/api/auth/demo" className="demo-cta">
+                <button type="submit" className="pill">
+                  Try the demo newsroom
+                </button>
+                <span className="muted">See the CMS with one tap. Nothing you do goes live.</span>
+              </form>
             </div>
           </div>
         </footer>

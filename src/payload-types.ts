@@ -172,6 +172,7 @@ export interface Article {
    */
   featured?: boolean | null;
   publishedAt?: string | null;
+  createdBy?: (number | null) | User;
   readMinutes?: number | null;
   views?: number | null;
   updatedAt: string;
@@ -264,7 +265,7 @@ export interface Media {
 export interface User {
   id: number;
   name: string;
-  role: 'editor-in-chief' | 'editor' | 'writer';
+  role: 'editor-in-chief' | 'editor' | 'writer' | 'demo';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -391,6 +392,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   tags?: T;
   featured?: T;
   publishedAt?: T;
+  createdBy?: T;
   readMinutes?: T;
   views?: T;
   updatedAt?: T;

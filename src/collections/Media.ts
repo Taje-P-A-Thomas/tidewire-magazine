@@ -1,13 +1,15 @@
 import type { CollectionConfig } from 'payload'
+import { isStaff } from '../lib/access'
 
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: { group: 'Content' },
   access: {
     read: () => true,
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
+    // The demo account can't upload, change or remove photos.
+    create: ({ req }) => isStaff(req.user),
+    update: ({ req }) => isStaff(req.user),
+    delete: ({ req }) => isStaff(req.user),
   },
   fields: [
     { name: 'alt', type: 'text', required: true },

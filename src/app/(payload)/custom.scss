@@ -1,0 +1,161 @@
+/* Tidewire newsroom: demo banner and the extra sign-in options. */
+
+.tw-demo-banner {
+  padding: 0.6rem 1.25rem;
+  background: #fef3c7;
+  color: #422006;
+  border-bottom: 1px solid #f59e0b;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+
+  a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
+
+.tw-login-notice {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  background: var(--theme-elevation-50);
+  border: 1px solid var(--theme-elevation-150);
+  color: var(--theme-text);
+
+  &--error {
+    background: var(--theme-error-50, #fef2f2);
+    border-color: var(--theme-error-300, #fca5a5);
+  }
+}
+
+.tw-login-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.tw-login-or {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--theme-elevation-500);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--theme-elevation-150);
+  }
+}
+
+.tw-google-btn,
+.tw-demo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.tw-google-btn {
+  background: #fff;
+  color: #1f1f1f;
+  border: 1px solid #c7c7c7;
+
+  &:hover {
+    background: #f6f6f6;
+  }
+}
+
+.tw-demo-btn {
+  background: #0ea5e9;
+  color: #04121c;
+  border: 0;
+
+  &:hover {
+    background: #38bdf8;
+  }
+}
+
+.tw-google-btn:focus-visible,
+.tw-demo-btn:focus-visible,
+.tw-signup summary:focus-visible {
+  outline: 2px solid var(--theme-text);
+  outline-offset: 2px;
+}
+
+.tw-demo-form {
+  margin: 0;
+}
+
+.tw-demo-hint {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  color: var(--theme-elevation-600);
+  text-align: center;
+}
+
+.tw-signup {
+  font-size: 0.9rem;
+
+  summary {
+    cursor: pointer;
+    color: var(--theme-elevation-700);
+    text-align: center;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  input {
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--theme-elevation-150);
+    border-radius: 4px;
+    background: var(--theme-input-bg, var(--theme-elevation-0));
+    color: var(--theme-text);
+    font: inherit;
+  }
+
+  button {
+    min-height: 40px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--theme-elevation-800);
+    color: var(--theme-elevation-0);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+.tw-signup-error {
+  margin: 0;
+  color: var(--theme-error-500, #b91c1c);
+}

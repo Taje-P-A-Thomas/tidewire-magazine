@@ -1,13 +1,14 @@
 import type { CollectionConfig } from 'payload'
 import { slugField, revalidateSite } from '../lib/fields'
+import { isStaff } from '../lib/access'
 
 export const Authors: CollectionConfig = {
   slug: 'authors',
   admin: { useAsTitle: 'name', group: 'Newsroom', defaultColumns: ['name', 'role', 'location'] },
   access: {
     read: () => true,
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
+    create: ({ req }) => isStaff(req.user),
+    update: ({ req }) => isStaff(req.user),
     delete: ({ req }) => req.user?.role === 'editor-in-chief',
   },
   hooks: { afterChange: [revalidateSite] },
