@@ -1,16 +1,10 @@
-import { dirname } from 'path'
-import { fileURLToPath } from 'url'
-import { FlatCompat } from '@eslint/eslintrc'
+import { defineConfig, globalIgnores } from 'eslint/config'
+import nextVitals from 'eslint-config-next/core-web-vitals'
+import nextTs from 'eslint-config-next/typescript'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-})
-
-const eslintConfig = [
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+export default defineConfig([
+  ...nextVitals,
+  ...nextTs,
   {
     rules: {
       '@typescript-eslint/ban-ts-comment': 'warn',
@@ -31,8 +25,28 @@ const eslintConfig = [
     },
   },
   {
-    ignores: ['.next/', 'src/payload-types.ts', 'src/payload-generated-schema.ts'],
+    rules: {
+      // React Compiler advice from react-hooks v7. The site doesn't use the compiler; these spots
+      // read localStorage / browser support after mount on purpose, so keep them as warnings.
+      'react-hooks/set-state-in-effect': 'warn',
+    },
   },
-]
-
-export default eslintConfig
+  {
+    // These <a> tags go to API routes (preview exit, Google sign-in) or leave the Payload admin for
+    // the public site, which need a full page load, so next/link would be wrong here.
+    files: [
+      'src/app/(frontend)/layout.tsx',
+      'src/components/admin/DemoBanner.tsx',
+      'src/components/admin/LoginExtras.tsx',
+    ],
+    rules: { '@next/next/no-html-link-for-pages': 'off' },
+  },
+  globalIgnores([
+    '.next/**',
+    'node_modules/**',
+    'next-env.d.ts',
+    'src/payload-types.ts',
+    'src/payload-generated-schema.ts',
+    'src/app/(payload)/admin/importMap.js',
+  ]),
+])
