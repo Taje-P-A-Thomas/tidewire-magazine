@@ -25,7 +25,16 @@ export default function ArticleCard({
           <Link href={`/section/${a.category.slug}`} className="kicker">
             {a.category.name}
           </Link>
-          <SaveButton compact story={{ slug: a.slug!, title: a.title, dek: a.dek, section: a.category.name, color: a.category.color }} />
+          <SaveButton
+            compact
+            story={{
+              slug: a.slug!,
+              title: a.title,
+              dek: a.dek,
+              section: a.category.name,
+              color: a.category.color,
+            }}
+          />
         </div>
         <h3 className="card-title">
           <Link href={`/articles/${a.slug}`}>{a.title}</Link>

@@ -27,7 +27,12 @@ export default function EditorSignup() {
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ email, password, name }),
             })
-            if (!res.ok) throw new Error(res.status === 403 ? 'This newsroom is invite-only: that address isn’t on the list.' : 'Couldn’t create the account. Please try again.')
+            if (!res.ok)
+              throw new Error(
+                res.status === 403
+                  ? 'This newsroom is invite-only: that address isn’t on the list.'
+                  : 'Couldn’t create the account. Please try again.',
+              )
             const login = await fetch('/api/users/login', {
               method: 'POST',
               credentials: 'include',
@@ -52,7 +57,13 @@ export default function EditorSignup() {
         </label>
         <label>
           Password
-          <input name="password" type="password" required minLength={8} autoComplete="new-password" />
+          <input
+            name="password"
+            type="password"
+            required
+            minLength={8}
+            autoComplete="new-password"
+          />
         </label>
         {error && (
           <p className="tw-signup-error" role="alert">

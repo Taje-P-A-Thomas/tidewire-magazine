@@ -8,9 +8,13 @@ import { likePattern, searchWords } from './search'
 
 export const payload = cache(async () => getPayload({ config }))
 
-export type ArticleFull = Omit<Article, 'category' | 'author'> & { category: Category; author: Author }
+export type ArticleFull = Omit<Article, 'category' | 'author'> & {
+  category: Category
+  author: Author
+}
 
-const isFull = (a: Article): a is ArticleFull => typeof a.category === 'object' && typeof a.author === 'object'
+const isFull = (a: Article): a is ArticleFull =>
+  typeof a.category === 'object' && typeof a.author === 'object'
 
 export const getCategories = cache(async () => {
   const p = await payload()
@@ -23,7 +27,9 @@ export const getSite = cache(async () => {
   return p.findGlobal({ slug: 'site', depth: 0 })
 })
 
-export async function getArticles(opts: { where?: Record<string, unknown>; limit?: number; sort?: string; page?: number } = {}) {
+export async function getArticles(
+  opts: { where?: Record<string, unknown>; limit?: number; sort?: string; page?: number } = {},
+) {
   const p = await payload()
   const res = await p.find({
     collection: 'articles',
@@ -69,7 +75,9 @@ export async function searchArticles(q: string, limit = 30) {
       OR EXISTS (SELECT 1 FROM articles_texts t WHERE t.parent_id = a.id AND t.path = 'tags' AND t.text ILIKE ${esc(w)})
     )`,
   )
-  const db = (p.db as unknown as { drizzle: { execute: (q: unknown) => Promise<{ rows: { id: number }[] }> } }).drizzle
+  const db = (
+    p.db as unknown as { drizzle: { execute: (q: unknown) => Promise<{ rows: { id: number }[] }> } }
+  ).drizzle
   const { rows } = await db.execute(
     sql`SELECT a.id FROM articles a WHERE a._status = 'published' AND ${sql.join(perWord, sql` AND `)} ORDER BY a.published_at DESC NULLS LAST LIMIT ${limit}`,
   )

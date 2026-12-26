@@ -22,7 +22,10 @@ export default async function Home() {
   const grid = rest.slice(3, 9)
 
   const bySection = await Promise.all(
-    categories.slice(0, 3).map(async (c) => ({ c, docs: (await getArticles({ where: { category: { equals: c.id } }, limit: 3 })).docs })),
+    categories.slice(0, 3).map(async (c) => ({
+      c,
+      docs: (await getArticles({ where: { category: { equals: c.id } }, limit: 3 })).docs,
+    })),
   )
 
   return (
@@ -46,7 +49,9 @@ export default async function Home() {
           </div>
         </article>
         <aside className="side-stack" aria-labelledby="more-top">
-          <h2 id="more-top" className="sr-only">More top stories</h2>
+          <h2 id="more-top" className="sr-only">
+            More top stories
+          </h2>
           {side.map((a) => (
             <ArticleCard key={a.id} a={a} size="sm" />
           ))}

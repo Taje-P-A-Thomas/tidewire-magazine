@@ -20,14 +20,20 @@ export async function ensureDemoUser(payload: Payload) {
   })
   const existing = found.docs[0]
   if (existing) {
-    if (existing.role !== DEMO_ROLE) throw new Error('The demo address belongs to a non-demo account.')
+    if (existing.role !== DEMO_ROLE)
+      throw new Error('The demo address belongs to a non-demo account.')
     return existing
   }
   return payload.create({
     collection: 'users',
     overrideAccess: true,
     context: { trustedServerCreate: true },
-    data: { email: DEMO_EMAIL, name: 'Demo visitor', role: DEMO_ROLE, password: unguessablePassword() },
+    data: {
+      email: DEMO_EMAIL,
+      name: 'Demo visitor',
+      role: DEMO_ROLE,
+      password: unguessablePassword(),
+    },
   })
 }
 
@@ -40,7 +46,11 @@ export async function cleanupDemoDrafts(payload: Payload, demoUserId: number | s
       overrideAccess: true,
       context: { skipRevalidate: true },
       where: {
-        and: [{ createdBy: { equals: demoUserId } }, { _status: { not_equals: 'published' } }, { createdAt: { less_than: cutoff } }],
+        and: [
+          { createdBy: { equals: demoUserId } },
+          { _status: { not_equals: 'published' } },
+          { createdAt: { less_than: cutoff } },
+        ],
       },
     })
   } catch (e) {

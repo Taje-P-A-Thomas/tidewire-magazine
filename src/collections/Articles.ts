@@ -23,8 +23,17 @@ const changeAccess =
     if (data?._status === 'published') return false
     // No id (bulk change or the admin's permission check): limit to the demo's own drafts.
     if (id === undefined || id === null) return demoOwnDrafts(req.user.id)
-    const doc = await req.payload.findByID({ collection: 'articles', id, depth: 0, overrideAccess: true, req, disableErrors: true })
-    return Boolean(doc && String(idOf(doc.createdBy)) === String(req.user.id) && doc._status !== 'published')
+    const doc = await req.payload.findByID({
+      collection: 'articles',
+      id,
+      depth: 0,
+      overrideAccess: true,
+      req,
+      disableErrors: true,
+    })
+    return Boolean(
+      doc && String(idOf(doc.createdBy)) === String(req.user.id) && doc._status !== 'published',
+    )
   }
 
 export const Articles: CollectionConfig = {
@@ -47,7 +56,10 @@ export const Articles: CollectionConfig = {
     // The demo account sees published stories plus its own drafts.
     read: ({ req }): boolean | Where => {
       if (!req.user) return { _status: { equals: 'published' } }
-      if (isDemo(req.user)) return { or: [{ _status: { equals: 'published' } }, { createdBy: { equals: req.user.id } }] }
+      if (isDemo(req.user))
+        return {
+          or: [{ _status: { equals: 'published' } }, { createdBy: { equals: req.user.id } }],
+        }
       return true
     },
     readVersions: ({ req }) => {
@@ -105,7 +117,10 @@ export const Articles: CollectionConfig = {
             { label: 'Sun (rings)', value: 'sun' },
             { label: 'Bloom (shapes)', value: 'bloom' },
           ],
-          admin: { description: 'Generated cover art, coloured by the category. Used when no image is uploaded.' },
+          admin: {
+            description:
+              'Generated cover art, coloured by the category. Used when no image is uploaded.',
+          },
         },
         {
           name: 'image',
@@ -124,14 +139,20 @@ export const Articles: CollectionConfig = {
       name: 'featured',
       type: 'checkbox',
       defaultValue: false,
-      admin: { position: 'sidebar', description: 'Lead story on the home page (the newest featured story wins).' },
+      admin: {
+        position: 'sidebar',
+        description: 'Lead story on the home page (the newest featured story wins).',
+      },
     },
     {
       name: 'publishedAt',
       type: 'date',
       admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } },
       hooks: {
-        beforeChange: [({ value, siblingData }) => (siblingData?._status === 'published' && !value ? new Date().toISOString() : value)],
+        beforeChange: [
+          ({ value, siblingData }) =>
+            siblingData?._status === 'published' && !value ? new Date().toISOString() : value,
+        ],
       },
     },
     {
@@ -143,11 +164,19 @@ export const Articles: CollectionConfig = {
       // Set once by the server from the signed-in user; it can't be changed through the API.
       hooks: {
         beforeChange: [
-          ({ operation, req, originalDoc }) => (operation === 'create' ? (req.user?.id ?? null) : (idOf(originalDoc?.createdBy) ?? null)),
+          ({ operation, req, originalDoc }) =>
+            operation === 'create'
+              ? (req.user?.id ?? null)
+              : (idOf(originalDoc?.createdBy) ?? null),
         ],
       },
     },
     { name: 'readMinutes', type: 'number', admin: { position: 'sidebar', readOnly: true } },
-    { name: 'views', type: 'number', defaultValue: 0, admin: { position: 'sidebar', readOnly: true } },
+    {
+      name: 'views',
+      type: 'number',
+      defaultValue: 0,
+      admin: { position: 'sidebar', readOnly: true },
+    },
   ],
 }

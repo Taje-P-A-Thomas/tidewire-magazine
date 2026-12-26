@@ -1,27 +1,101 @@
 // Sample content. Tidewire, its writers and every company named here are fictional.
 export const categories = [
-  { name: 'Tech', slug: 'tech', color: '#0ea5e9', order: 1, description: 'Startups, code and the infrastructure under island life.' },
-  { name: 'Culture', slug: 'culture', color: '#f43f5e', order: 2, description: 'Art, film, food and the scenes shaping how we see ourselves.' },
-  { name: 'Business', slug: 'business', color: '#f59e0b', order: 3, description: 'Money, markets and the people taking big swings.' },
-  { name: 'Climate', slug: 'climate', color: '#10b981', order: 4, description: 'Storms, sea level and the builders adapting to both.' },
-  { name: 'Music', slug: 'music', color: '#8b5cf6', order: 5, description: 'Riddims, sound systems and the business of the beat.' },
+  {
+    name: 'Tech',
+    slug: 'tech',
+    color: '#0ea5e9',
+    order: 1,
+    description: 'Startups, code and the infrastructure under island life.',
+  },
+  {
+    name: 'Culture',
+    slug: 'culture',
+    color: '#f43f5e',
+    order: 2,
+    description: 'Art, film, food and the scenes shaping how we see ourselves.',
+  },
+  {
+    name: 'Business',
+    slug: 'business',
+    color: '#f59e0b',
+    order: 3,
+    description: 'Money, markets and the people taking big swings.',
+  },
+  {
+    name: 'Climate',
+    slug: 'climate',
+    color: '#10b981',
+    order: 4,
+    description: 'Storms, sea level and the builders adapting to both.',
+  },
+  {
+    name: 'Music',
+    slug: 'music',
+    color: '#8b5cf6',
+    order: 5,
+    description: 'Riddims, sound systems and the business of the beat.',
+  },
 ]
 
 export const authors = [
-  { name: 'Anya Coleridge', slug: 'anya-coleridge', role: 'Editor-in-chief', location: 'Kingston', tone: '#0ea5e9', bio: 'Anya has covered Caribbean technology for a decade and still answers every reader email.' },
-  { name: 'Marcus Bellamy', slug: 'marcus-bellamy', role: 'Business editor', location: 'Port of Spain', tone: '#f59e0b', bio: 'Marcus follows the money, from fintech seed rounds to the family firms that run the region.' },
-  { name: 'Odette Faure', slug: 'odette-faure', role: 'Culture writer', location: 'Fort-de-France', tone: '#f43f5e', bio: 'Odette writes about film, food and festival, in English and French.' },
-  { name: 'Kwame Ashby', slug: 'kwame-ashby', role: 'Climate reporter', location: 'Bridgetown', tone: '#10b981', bio: 'Kwame reports from the coastline, where adaptation is already a daily job.' },
+  {
+    name: 'Anya Coleridge',
+    slug: 'anya-coleridge',
+    role: 'Editor-in-chief',
+    location: 'Kingston',
+    tone: '#0ea5e9',
+    bio: 'Anya has covered Caribbean technology for a decade and still answers every reader email.',
+  },
+  {
+    name: 'Marcus Bellamy',
+    slug: 'marcus-bellamy',
+    role: 'Business editor',
+    location: 'Port of Spain',
+    tone: '#f59e0b',
+    bio: 'Marcus follows the money, from fintech seed rounds to the family firms that run the region.',
+  },
+  {
+    name: 'Odette Faure',
+    slug: 'odette-faure',
+    role: 'Culture writer',
+    location: 'Fort-de-France',
+    tone: '#f43f5e',
+    bio: 'Odette writes about film, food and festival, in English and French.',
+  },
+  {
+    name: 'Kwame Ashby',
+    slug: 'kwame-ashby',
+    role: 'Climate reporter',
+    location: 'Bridgetown',
+    tone: '#10b981',
+    bio: 'Kwame reports from the coastline, where adaptation is already a daily job.',
+  },
 ]
 
 type Seed = {
-  title: string; slug: string; dek: string; category: string; author: string; style: 'tide' | 'circuit' | 'sun' | 'bloom'
-  featured?: boolean; daysAgo: number; tags: string[]; views: number; body: string[]
+  title: string
+  slug: string
+  dek: string
+  category: string
+  author: string
+  style: 'tide' | 'circuit' | 'sun' | 'bloom'
+  featured?: boolean
+  daysAgo: number
+  tags: string[]
+  views: number
+  body: string[]
 }
 
 export const articles: Seed[] = [
   {
-    title: 'The island that runs on a mesh network', slug: 'island-mesh-network', category: 'tech', author: 'anya-coleridge', style: 'circuit', featured: true, daysAgo: 0, views: 4820,
+    title: 'The island that runs on a mesh network',
+    slug: 'island-mesh-network',
+    category: 'tech',
+    author: 'anya-coleridge',
+    style: 'circuit',
+    featured: true,
+    daysAgo: 0,
+    views: 4820,
     tags: ['connectivity', 'open source', 'community'],
     dek: 'When the fibre went down for nine days, a group of teenagers kept a whole parish online with rooftop radios and a lot of patience.',
     body: [
@@ -36,7 +110,13 @@ export const articles: Seed[] = [
     ],
   },
   {
-    title: 'Inside the riddim factory: how one studio feeds a hundred artists', slug: 'riddim-factory', category: 'music', author: 'odette-faure', style: 'sun', daysAgo: 1, views: 3910,
+    title: 'Inside the riddim factory: how one studio feeds a hundred artists',
+    slug: 'riddim-factory',
+    category: 'music',
+    author: 'odette-faure',
+    style: 'sun',
+    daysAgo: 1,
+    views: 3910,
     tags: ['dancehall', 'production', 'studios'],
     dek: 'A two-room studio releases a new riddim every month and invites anyone to voice it. The business model is generosity at scale.',
     body: [
@@ -49,7 +129,13 @@ export const articles: Seed[] = [
     ],
   },
   {
-    title: 'The fintech that pays farmers before the harvest', slug: 'fintech-pays-farmers', category: 'business', author: 'marcus-bellamy', style: 'bloom', daysAgo: 2, views: 2760,
+    title: 'The fintech that pays farmers before the harvest',
+    slug: 'fintech-pays-farmers',
+    category: 'business',
+    author: 'marcus-bellamy',
+    style: 'bloom',
+    daysAgo: 2,
+    views: 2760,
     tags: ['fintech', 'agriculture', 'credit'],
     dek: 'Credit scores don’t know what a good yam crop looks like. A new lender in Trinidad thinks satellite images do.',
     body: [
@@ -62,7 +148,13 @@ export const articles: Seed[] = [
     ],
   },
   {
-    title: 'Sea walls that grow: the reef-block experiment', slug: 'reef-block-sea-walls', category: 'climate', author: 'kwame-ashby', style: 'tide', daysAgo: 3, views: 2210,
+    title: 'Sea walls that grow: the reef-block experiment',
+    slug: 'reef-block-sea-walls',
+    category: 'climate',
+    author: 'kwame-ashby',
+    style: 'tide',
+    daysAgo: 3,
+    views: 2210,
     tags: ['adaptation', 'coastline', 'engineering'],
     dek: 'Concrete stops waves and kills the shoreline. Engineers in Barbados are testing blocks that do the first job and undo the second.',
     body: [
@@ -74,7 +166,13 @@ export const articles: Seed[] = [
     ],
   },
   {
-    title: 'Carnival goes cashless, and the vendors push back', slug: 'carnival-cashless', category: 'culture', author: 'odette-faure', style: 'bloom', daysAgo: 4, views: 1980,
+    title: 'Carnival goes cashless, and the vendors push back',
+    slug: 'carnival-cashless',
+    category: 'culture',
+    author: 'odette-faure',
+    style: 'bloom',
+    daysAgo: 4,
+    views: 1980,
     tags: ['carnival', 'payments', 'festivals'],
     dek: 'Wristband payments promised shorter lines. Street vendors say they mostly delivered longer waits for their money.',
     body: [
@@ -87,7 +185,13 @@ export const articles: Seed[] = [
     ],
   },
   {
-    title: 'Why every Caribbean startup is suddenly hiring in Accra', slug: 'startups-hiring-accra', category: 'business', author: 'marcus-bellamy', style: 'circuit', daysAgo: 6, views: 1640,
+    title: 'Why every Caribbean startup is suddenly hiring in Accra',
+    slug: 'startups-hiring-accra',
+    category: 'business',
+    author: 'marcus-bellamy',
+    style: 'circuit',
+    daysAgo: 6,
+    views: 1640,
     tags: ['hiring', 'remote work', 'diaspora'],
     dek: 'Shared time zones are out; shared culture is in. Remote teams are stretching across the Atlantic in both directions.',
     body: [
@@ -99,7 +203,13 @@ export const articles: Seed[] = [
     ],
   },
   {
-    title: 'The archivist saving 50 years of sound system tapes', slug: 'sound-system-archive', category: 'music', author: 'anya-coleridge', style: 'sun', daysAgo: 8, views: 1430,
+    title: 'The archivist saving 50 years of sound system tapes',
+    slug: 'sound-system-archive',
+    category: 'music',
+    author: 'anya-coleridge',
+    style: 'sun',
+    daysAgo: 8,
+    views: 1430,
     tags: ['archives', 'sound systems', 'history'],
     dek: 'Cassettes are melting in hot garages across the region. One retired engineer is racing to digitise them first.',
     body: [
@@ -111,7 +221,13 @@ export const articles: Seed[] = [
     ],
   },
   {
-    title: 'Solar co-ops are quietly beating the grid on price', slug: 'solar-coops', category: 'climate', author: 'kwame-ashby', style: 'sun', daysAgo: 10, views: 1290,
+    title: 'Solar co-ops are quietly beating the grid on price',
+    slug: 'solar-coops',
+    category: 'climate',
+    author: 'kwame-ashby',
+    style: 'sun',
+    daysAgo: 10,
+    views: 1290,
     tags: ['energy', 'solar', 'co-operatives'],
     dek: 'Neighbourhoods are pooling roofs and batteries. Their bills are falling, and the utility has noticed.',
     body: [
@@ -123,7 +239,13 @@ export const articles: Seed[] = [
     ],
   },
   {
-    title: 'A film shot entirely on phones is heading to festivals', slug: 'phone-shot-film', category: 'culture', author: 'odette-faure', style: 'tide', daysAgo: 12, views: 1170,
+    title: 'A film shot entirely on phones is heading to festivals',
+    slug: 'phone-shot-film',
+    category: 'culture',
+    author: 'odette-faure',
+    style: 'tide',
+    daysAgo: 12,
+    views: 1170,
     tags: ['film', 'independent', 'festivals'],
     dek: 'No crew bigger than five, no budget bigger than a used car. The result is the region’s most talked-about debut.',
     body: [
@@ -135,7 +257,13 @@ export const articles: Seed[] = [
     ],
   },
   {
-    title: 'The coding bootcamp run from a bus', slug: 'coding-bus', category: 'tech', author: 'anya-coleridge', style: 'circuit', daysAgo: 14, views: 990,
+    title: 'The coding bootcamp run from a bus',
+    slug: 'coding-bus',
+    category: 'tech',
+    author: 'anya-coleridge',
+    style: 'circuit',
+    daysAgo: 14,
+    views: 990,
     tags: ['education', 'coding', 'rural'],
     dek: 'Eighteen laptops, a generator and a route through six rural towns. Graduates are already shipping apps.',
     body: [
@@ -147,7 +275,13 @@ export const articles: Seed[] = [
     ],
   },
   {
-    title: 'What a hurricane taught one city about data', slug: 'hurricane-data', category: 'climate', author: 'kwame-ashby', style: 'tide', daysAgo: 17, views: 860,
+    title: 'What a hurricane taught one city about data',
+    slug: 'hurricane-data',
+    category: 'climate',
+    author: 'kwame-ashby',
+    style: 'tide',
+    daysAgo: 17,
+    views: 860,
     tags: ['open data', 'disaster', 'government'],
     dek: 'After the storm, nobody knew which roads were open. Now a volunteer map updates every ten minutes.',
     body: [
@@ -159,7 +293,13 @@ export const articles: Seed[] = [
     ],
   },
   {
-    title: 'The rum brand that sells out without a single ad', slug: 'rum-no-ads', category: 'business', author: 'marcus-bellamy', style: 'bloom', daysAgo: 20, views: 740,
+    title: 'The rum brand that sells out without a single ad',
+    slug: 'rum-no-ads',
+    category: 'business',
+    author: 'marcus-bellamy',
+    style: 'bloom',
+    daysAgo: 20,
+    views: 740,
     tags: ['brands', 'marketing', 'spirits'],
     dek: 'Small batches, a waiting list and a founder who answers every message. Scarcity, it turns out, is a strategy.',
     body: [

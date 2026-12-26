@@ -5,7 +5,10 @@ import { adminRoute, sameOrigin, signInAs } from '@/lib/session'
 export const dynamic = 'force-dynamic'
 
 const redirect = (req: Request, path: string, cookie?: string) => {
-  const headers = new Headers({ Location: new URL(path, req.url).toString(), 'Cache-Control': 'no-store' })
+  const headers = new Headers({
+    Location: new URL(path, req.url).toString(),
+    'Cache-Control': 'no-store',
+  })
   if (cookie) headers.append('Set-Cookie', cookie)
   return new Response(null, { status: 303, headers })
 }
@@ -14,7 +17,8 @@ const redirect = (req: Request, path: string, cookie?: string) => {
 // account and opens the admin. POST only, from this site's own pages.
 export async function POST(req: Request) {
   const p = await payload()
-  if (!sameOrigin(req)) return new Response('Open the demo from the newsroom sign-in page.', { status: 403 })
+  if (!sameOrigin(req))
+    return new Response('Open the demo from the newsroom sign-in page.', { status: 403 })
   try {
     const demo = await ensureDemoUser(p)
     await cleanupDemoDrafts(p, demo.id)

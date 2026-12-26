@@ -9,7 +9,11 @@ export async function generateStaticParams() {
   return (await getCategories()).map((c) => ({ slug: c.slug! }))
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
   const { slug } = await params
   const c = (await getCategories()).find((x) => x.slug === slug)
   return { title: c?.name || 'Section', description: c?.description || undefined }

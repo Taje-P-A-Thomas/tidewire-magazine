@@ -8,13 +8,18 @@ export const revalidate = 300
 export default async function WriterPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const p = await payload()
-  const author = (await p.find({ collection: 'authors', where: { slug: { equals: slug } }, limit: 1 })).docs[0]
+  const author = (
+    await p.find({ collection: 'authors', where: { slug: { equals: slug } }, limit: 1 })
+  ).docs[0]
   if (!author) notFound()
   const { docs } = await getArticles({ where: { author: { equals: author.id } }, limit: 30 })
   return (
     <div className="wrap">
       <header className="page-head writer-head">
-        <span className="avatar avatar-xl" style={{ ['--tone' as string]: author.tone || '#0ea5e9' }}>
+        <span
+          className="avatar avatar-xl"
+          style={{ ['--tone' as string]: author.tone || '#0ea5e9' }}
+        >
           {initials(author.name)}
         </span>
         <div>

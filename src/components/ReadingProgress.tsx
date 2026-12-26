@@ -18,7 +18,11 @@ export default function ReadingProgress({ slug }: { slug: string }) {
     const key = `tw-viewed-${slug}`
     if (!sessionStorage.getItem(key)) {
       sessionStorage.setItem(key, '1')
-      fetch('/api/views', { method: 'POST', body: JSON.stringify({ slug }), headers: { 'content-type': 'application/json' } }).catch(() => {})
+      fetch('/api/views', {
+        method: 'POST',
+        body: JSON.stringify({ slug }),
+        headers: { 'content-type': 'application/json' },
+      }).catch(() => {})
     }
     return () => window.removeEventListener('scroll', onScroll)
   }, [slug])

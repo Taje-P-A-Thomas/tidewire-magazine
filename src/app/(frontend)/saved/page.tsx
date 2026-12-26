@@ -11,7 +11,7 @@ export default function SavedPage() {
         <h1>Saved stories</h1>
         <p className="muted">Stories you save are kept in this browser only. No account needed.</p>
       </header>
-      <div style={{ minHeight: "50vh" }}>
+      <div style={{ minHeight: '50vh' }}>
         <SavedList />
       </div>
     </div>

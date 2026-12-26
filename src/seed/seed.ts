@@ -19,12 +19,22 @@ export async function seedIfEmpty(payload: Payload) {
   const context = { skipRevalidate: true }
   const catIds: Record<string, number | string> = {}
   for (const c of categories) {
-    const doc = await payload.create({ collection: 'categories', data: c, overrideAccess: true, context })
+    const doc = await payload.create({
+      collection: 'categories',
+      data: c,
+      overrideAccess: true,
+      context,
+    })
     catIds[c.slug] = doc.id
   }
   const authorIds: Record<string, number | string> = {}
   for (const a of authors) {
-    const doc = await payload.create({ collection: 'authors', data: a, overrideAccess: true, context })
+    const doc = await payload.create({
+      collection: 'authors',
+      data: a,
+      overrideAccess: true,
+      context,
+    })
     authorIds[a.slug] = doc.id
   }
   const now = Date.now()
@@ -49,7 +59,12 @@ export async function seedIfEmpty(payload: Payload) {
       },
     })
   }
-  await payload.updateGlobal({ slug: 'site', data: { ticker: ticker.map((text) => ({ text })) }, overrideAccess: true, context })
+  await payload.updateGlobal({
+    slug: 'site',
+    data: { ticker: ticker.map((text) => ({ text })) },
+    overrideAccess: true,
+    context,
+  })
   payload.logger.info('Seed complete.')
 }
 
@@ -58,12 +73,21 @@ export async function seedIfEmpty(payload: Payload) {
 async function refreshSampleStories(payload: Payload) {
   try {
     const slugs = articles.map((a) => a.slug)
-    const docs = (await payload.find({ collection: 'articles', where: { slug: { in: slugs } }, limit: 100, depth: 0, overrideAccess: true })).docs
+    const docs = (
+      await payload.find({
+        collection: 'articles',
+        where: { slug: { in: slugs } },
+        limit: 100,
+        depth: 0,
+        overrideAccess: true,
+      })
+    ).docs
     for (const a of articles) {
       const more = extra[a.slug]
       const doc = docs.find((d) => d.slug === a.slug)
       if (!more || !doc) continue
-      const untouched = new Date(doc.updatedAt).getTime() - new Date(doc.createdAt).getTime() < 10 * 60 * 1000
+      const untouched =
+        new Date(doc.updatedAt).getTime() - new Date(doc.createdAt).getTime() < 10 * 60 * 1000
       const words = lexicalToPlain(doc.content).split(/\s+/).filter(Boolean).length
       if (!untouched || words > 300) continue
       await payload.update({
@@ -84,12 +108,23 @@ async function refreshSampleStories(payload: Payload) {
 // Keep every story's reading time in step with the current formula, without
 // touching its edit history (a plain column update, no new version).
 async function fixReadTimes(payload: Payload) {
-  const all = (await payload.find({ collection: 'articles', limit: 500, depth: 0, overrideAccess: true, draft: false })).docs
-  const db = (payload.db as unknown as { drizzle: { execute: (q: unknown) => Promise<unknown> } }).drizzle
+  const all = (
+    await payload.find({
+      collection: 'articles',
+      limit: 500,
+      depth: 0,
+      overrideAccess: true,
+      draft: false,
+    })
+  ).docs
+  const db = (payload.db as unknown as { drizzle: { execute: (q: unknown) => Promise<unknown> } })
+    .drizzle
   for (const doc of all) {
     const want = readMinutesFor(lexicalToPlain(doc.content).split(/\s+/).filter(Boolean).length)
     if (doc.readMinutes !== want) {
-      await db.execute(sql`update "articles" set "read_minutes" = ${want} where "id" = ${Number(doc.id)}`)
+      await db.execute(
+        sql`update "articles" set "read_minutes" = ${want} where "id" = ${Number(doc.id)}`,
+      )
     }
   }
 }

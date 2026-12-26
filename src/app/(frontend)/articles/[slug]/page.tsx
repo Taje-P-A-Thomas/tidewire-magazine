@@ -20,10 +20,23 @@ export async function generateStaticParams() {
   return docs.map((a) => ({ slug: a.slug! }))
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
   const a = await getArticle((await params).slug)
   return a
-    ? { title: a.title, description: a.dek, openGraph: { title: a.title, description: a.dek ?? undefined, type: 'article', images: ['/og.jpg'] } }
+    ? {
+        title: a.title,
+        description: a.dek,
+        openGraph: {
+          title: a.title,
+          description: a.dek ?? undefined,
+          type: 'article',
+          images: ['/og.jpg'],
+        },
+      }
     : { title: 'Not found' }
 }
 
@@ -31,7 +44,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params
   const [a, draft] = await Promise.all([getArticle(slug), draftMode()])
   if (!a) notFound()
-  const related = (await getArticles({ where: { category: { equals: a.category.id }, id: { not_equals: a.id } }, limit: 3 })).docs
+  const related = (
+    await getArticles({
+      where: { category: { equals: a.category.id }, id: { not_equals: a.id } },
+      limit: 3,
+    })
+  ).docs
 
   return (
     <article className="story" style={{ ['--accent' as string]: a.category.color }}>
@@ -58,7 +76,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="story-actions">
             <ListenButton />
-            <SaveButton story={{ slug: a.slug!, title: a.title, dek: a.dek, section: a.category.name, color: a.category.color }} />
+            <SaveButton
+              story={{
+                slug: a.slug!,
+                title: a.title,
+                dek: a.dek,
+                section: a.category.name,
+                color: a.category.color,
+              }}
+            />
             <ShareBar title={a.title} />
           </div>
         </div>
@@ -78,7 +104,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </ul>
         )}
         <aside className="author-card">
-          <span className="avatar avatar-lg" style={{ ['--tone' as string]: a.author.tone || '#0ea5e9' }}>
+          <span
+            className="avatar avatar-lg"
+            style={{ ['--tone' as string]: a.author.tone || '#0ea5e9' }}
+          >
             {initials(a.author.name)}
           </span>
           <div>

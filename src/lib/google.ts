@@ -15,7 +15,8 @@ const ISSUERS = new Set(['https://accounts.google.com', 'accounts.google.com'])
 export const GOOGLE_STATE_COOKIE = 'tw-google-oauth'
 const STATE_MAX_AGE = 600 // seconds
 
-export const googleEnabled = () => Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && siteUrl())
+export const googleEnabled = () =>
+  Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && siteUrl())
 
 export const googleRedirectUri = () => `${siteUrl()}/api/auth/google/callback`
 
@@ -54,7 +55,8 @@ export function startGoogleSignIn() {
   return { url: url.toString(), cookie }
 }
 
-export const clearGoogleStateCookie = () => `${GOOGLE_STATE_COOKIE}=; Path=/api/auth/google; Max-Age=0; HttpOnly; SameSite=Lax`
+export const clearGoogleStateCookie = () =>
+  `${GOOGLE_STATE_COOKIE}=; Path=/api/auth/google; Max-Age=0; HttpOnly; SameSite=Lax`
 
 export function readStateCookie(req: Request) {
   const raw = (req.headers.get('cookie') || '')
@@ -74,7 +76,11 @@ export const safeEqual = (a: string, b: string) => {
 export type GoogleIdentity = { email: string; name?: string; sub: string }
 
 /** Swaps the authorization code for tokens and returns the verified identity from the ID token. */
-export async function finishGoogleSignIn(code: string, verifier: string, nonce: string): Promise<GoogleIdentity> {
+export async function finishGoogleSignIn(
+  code: string,
+  verifier: string,
+  nonce: string,
+): Promise<GoogleIdentity> {
   const res = await fetch(TOKEN_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -93,7 +99,11 @@ export async function finishGoogleSignIn(code: string, verifier: string, nonce: 
   if (!idToken) throw new Error('No ID token returned')
   const claims = await verifyIdToken(idToken)
   if (claims.nonce !== nonce) throw new Error('Nonce mismatch')
-  return { email: String(claims.email).toLowerCase(), name: typeof claims.name === 'string' ? claims.name : undefined, sub: String(claims.sub) }
+  return {
+    email: String(claims.email).toLowerCase(),
+    name: typeof claims.name === 'string' ? claims.name : undefined,
+    sub: String(claims.sub),
+  }
 }
 
 type Jwk = crypto.JsonWebKey & { kid?: string }
@@ -114,7 +124,10 @@ export async function verifyIdToken(idToken: string): Promise<Record<string, unk
   const parts = idToken.split('.')
   if (parts.length !== 3) throw new Error('Malformed ID token')
   const [h, p, s] = parts
-  const header = JSON.parse(Buffer.from(h, 'base64url').toString('utf8')) as { alg?: string; kid?: string }
+  const header = JSON.parse(Buffer.from(h, 'base64url').toString('utf8')) as {
+    alg?: string
+    kid?: string
+  }
   if (header.alg !== 'RS256' || !header.kid) throw new Error('Unexpected token algorithm')
   let jwk = (await googleKeys()).find((k) => k.kid === header.kid)
   if (!jwk) jwk = (await googleKeys(true)).find((k) => k.kid === header.kid)
@@ -126,10 +139,16 @@ export async function verifyIdToken(idToken: string): Promise<Record<string, unk
   const now = Math.floor(Date.now() / 1000)
   const aud = claims.aud
   if (!ISSUERS.has(String(claims.iss))) throw new Error('Wrong issuer')
-  if (!(aud === process.env.GOOGLE_CLIENT_ID || (Array.isArray(aud) && aud.includes(process.env.GOOGLE_CLIENT_ID)))) throw new Error('Wrong audience')
+  if (!(
+    aud === process.env.GOOGLE_CLIENT_ID ||
+    (Array.isArray(aud) && aud.includes(process.env.GOOGLE_CLIENT_ID))
+  ))
+    throw new Error('Wrong audience')
   if (typeof claims.exp !== 'number' || claims.exp < now - 60) throw new Error('Token expired')
-  if (typeof claims.iat === 'number' && claims.iat > now + 300) throw new Error('Token issued in the future')
-  if (claims.email_verified !== true && claims.email_verified !== 'true') throw new Error('Email not verified')
+  if (typeof claims.iat === 'number' && claims.iat > now + 300)
+    throw new Error('Token issued in the future')
+  if (claims.email_verified !== true && claims.email_verified !== 'true')
+    throw new Error('Email not verified')
   if (typeof claims.email !== 'string' || !claims.email) throw new Error('No email on the account')
   return claims
 }

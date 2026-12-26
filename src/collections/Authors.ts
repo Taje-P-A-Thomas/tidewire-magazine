@@ -18,6 +18,11 @@ export const Authors: CollectionConfig = {
     { name: 'role', type: 'text', required: true, defaultValue: 'Contributing writer' },
     { name: 'location', type: 'text' },
     { name: 'bio', type: 'textarea' },
-    { name: 'tone', type: 'text', defaultValue: '#0ea5e9', admin: { description: 'Avatar colour (hex)' } },
+    {
+      name: 'tone',
+      type: 'text',
+      defaultValue: '#0ea5e9',
+      admin: { description: 'Avatar colour (hex)' },
+    },
   ],
 }

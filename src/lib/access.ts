@@ -10,7 +10,8 @@ export const isDemo = (user: MaybeUser) => user?.role === DEMO_ROLE
 /** Signed in as a real newsroom member (not the demo account). */
 export const isStaff = (user: MaybeUser) => Boolean(user && !isDemo(user))
 
-export const hasRole = (user: MaybeUser, roles: string[]) => Boolean(user && roles.includes(user.role || ''))
+export const hasRole = (user: MaybeUser, roles: string[]) =>
+  Boolean(user && roles.includes(user.role || ''))
 
 /** Addresses allowed to hold a newsroom account without being invited by the editor-in-chief (EDITOR_EMAILS, comma separated). */
 export const allowedEditorEmails = () =>

@@ -37,7 +37,9 @@ export default {
   headers: async () => {
     const list = (await withP.headers?.()) || []
     return list.map((h) =>
-      h.source === '/:path*' && h.headers.some((x) => x.key === 'Critical-CH') ? { ...h, source: '/admin/:path*' } : h,
+      h.source === '/:path*' && h.headers.some((x) => x.key === 'Critical-CH')
+        ? { ...h, source: '/admin/:path*' }
+        : h,
     )
   },
 } satisfies NextConfig

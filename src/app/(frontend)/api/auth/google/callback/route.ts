@@ -1,12 +1,21 @@
 import { payload } from '@/lib/queries'
 import { allowedEditorEmails, isDemo } from '@/lib/access'
-import { clearGoogleStateCookie, finishGoogleSignIn, googleEnabled, readStateCookie, safeEqual } from '@/lib/google'
+import {
+  clearGoogleStateCookie,
+  finishGoogleSignIn,
+  googleEnabled,
+  readStateCookie,
+  safeEqual,
+} from '@/lib/google'
 import { adminRoute, signInAs, unguessablePassword } from '@/lib/session'
 
 export const dynamic = 'force-dynamic'
 
 const redirect = (req: Request, path: string, cookies: string[] = []) => {
-  const headers = new Headers({ Location: new URL(path, req.url).toString(), 'Cache-Control': 'no-store' })
+  const headers = new Headers({
+    Location: new URL(path, req.url).toString(),
+    'Cache-Control': 'no-store',
+  })
   for (const c of cookies) headers.append('Set-Cookie', c)
   return new Response(null, { status: 303, headers })
 }
@@ -15,14 +24,16 @@ const redirect = (req: Request, path: string, cookies: string[] = []) => {
 // Only addresses on EDITOR_EMAILS get in; everyone else is pointed to the demo newsroom.
 export async function GET(req: Request) {
   const p = await payload()
-  const login = (notice: string) => redirect(req, adminRoute(p, `/login?notice=${notice}`), [clearGoogleStateCookie()])
+  const login = (notice: string) =>
+    redirect(req, adminRoute(p, `/login?notice=${notice}`), [clearGoogleStateCookie()])
   if (!googleEnabled()) return login('google-off')
 
   const params = new URL(req.url).searchParams
   const saved = readStateCookie(req)
   const state = params.get('state') || ''
   const code = params.get('code') || ''
-  if (params.get('error') || !code || !saved || !state || !safeEqual(state, saved.state)) return login('google-failed')
+  if (params.get('error') || !code || !saved || !state || !safeEqual(state, saved.state))
+    return login('google-failed')
 
   let identity
   try {
@@ -35,7 +46,13 @@ export async function GET(req: Request) {
   if (!allowedEditorEmails().includes(identity.email)) return login('invite-only')
 
   try {
-    const found = await p.find({ collection: 'users', where: { email: { equals: identity.email } }, limit: 1, depth: 0, overrideAccess: true })
+    const found = await p.find({
+      collection: 'users',
+      where: { email: { equals: identity.email } },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+    })
     let user = found.docs[0]
     if (user && isDemo(user)) return login('invite-only')
     if (!user) {
@@ -44,7 +61,12 @@ export async function GET(req: Request) {
         collection: 'users',
         overrideAccess: true,
         context: { trustedServerCreate: true },
-        data: { email: identity.email, name: identity.name || 'Editor', role: 'editor-in-chief', password: unguessablePassword() },
+        data: {
+          email: identity.email,
+          name: identity.name || 'Editor',
+          role: 'editor-in-chief',
+          password: unguessablePassword(),
+        },
       })
     }
     const cookie = await signInAs(p, user.id)

@@ -26,11 +26,20 @@ export const Users: CollectionConfig = {
       // (the same rule as Payload's "create first user" screen, which the demo account would otherwise hide).
       const email = String(data?.email || '').toLowerCase()
       if (!email || !allowedEditorEmails().includes(email)) return false
-      const staff = await req.payload.count({ collection: 'users', where: { role: { not_equals: 'demo' } }, overrideAccess: true, req })
+      const staff = await req.payload.count({
+        collection: 'users',
+        where: { role: { not_equals: 'demo' } },
+        overrideAccess: true,
+        req,
+      })
       return staff.totalDocs === 0
     },
     update: ({ req, id }) =>
-      Boolean(req.user && !isDemo(req.user) && (req.user.role === 'editor-in-chief' || String(req.user.id) === String(id))),
+      Boolean(
+        req.user &&
+        !isDemo(req.user) &&
+        (req.user.role === 'editor-in-chief' || String(req.user.id) === String(id)),
+      ),
     delete: ({ req }) => Boolean(req.user && req.user.role === 'editor-in-chief'),
     unlock: ({ req }) => Boolean(req.user && req.user.role === 'editor-in-chief'),
   },

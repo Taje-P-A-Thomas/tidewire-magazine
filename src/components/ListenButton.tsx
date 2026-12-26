@@ -20,7 +20,8 @@ export default function ListenButton() {
   const start = () => {
     const synth = window.speechSynthesis
     const title = document.querySelector('.story-head h1')?.textContent || ''
-    const body = (document.querySelector('.article-body > div') as HTMLElement | null)?.innerText || ''
+    const body =
+      (document.querySelector('.article-body > div') as HTMLElement | null)?.innerText || ''
     const u = new SpeechSynthesisUtterance(`${title}. ${body}`)
     const voice = synth.getVoices().find((v) => /en-(GB|US)/.test(v.lang))
     if (voice) u.voice = voice
@@ -48,9 +49,14 @@ export default function ListenButton() {
     <span className="listen">
       <button type="button" className="pill pill-ghost" onClick={click} aria-live="polite">
         {state === 'playing' ? (
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="5" width="4" height="14" />
+            <rect x="14" y="5" width="4" height="14" />
+          </svg>
         ) : (
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z" /></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 5l12 7-12 7z" />
+          </svg>
         )}
         {state === 'idle' ? 'Listen' : state === 'playing' ? 'Pause' : 'Resume'}
       </button>

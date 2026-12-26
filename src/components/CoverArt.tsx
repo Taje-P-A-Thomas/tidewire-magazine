@@ -1,6 +1,12 @@
 // Generated cover art: a deterministic SVG from the article slug, tinted with
 // the section colour. Gives every story a distinct image with no photo library.
-type Props = { seed: string; color: string; variant?: string | null; className?: string; title?: string }
+type Props = {
+  seed: string
+  color: string
+  variant?: string | null
+  className?: string
+  title?: string
+}
 
 function rng(seed: string) {
   let h = 2166136261
@@ -29,7 +35,16 @@ export default function CoverArt({ seed, color, variant = 'tide', className, tit
       const ph = r() * 6
       let d = `M0 ${y}`
       for (let x = 0; x <= W; x += 40) d += ` L${x} ${(y + Math.sin(x * f + ph) * a).toFixed(1)}`
-      return <path key={i} d={d} fill="none" stroke={color} strokeOpacity={0.18 + (i / 14) * 0.7} strokeWidth={2 + (i % 3)} />
+      return (
+        <path
+          key={i}
+          d={d}
+          fill="none"
+          stroke={color}
+          strokeOpacity={0.18 + (i / 14) * 0.7}
+          strokeWidth={2 + (i % 3)}
+        />
+      )
     })
   } else if (variant === 'circuit') {
     const items: React.ReactNode[] = []
@@ -40,8 +55,30 @@ export default function CoverArt({ seed, color, variant = 'tide', className, tit
       const horiz = r() > 0.5
       const x2 = horiz ? x + len : x
       const y2 = horiz ? y : y + len
-      items.push(<line key={`l${i}`} x1={x} y1={y} x2={x2} y2={y2} stroke={color} strokeOpacity={0.25 + r() * 0.6} strokeWidth={3} strokeLinecap="round" />)
-      items.push(<circle key={`c${i}`} cx={x2} cy={y2} r={7 + r() * 6} fill="none" stroke={color} strokeWidth={3} />)
+      items.push(
+        <line
+          key={`l${i}`}
+          x1={x}
+          y1={y}
+          x2={x2}
+          y2={y2}
+          stroke={color}
+          strokeOpacity={0.25 + r() * 0.6}
+          strokeWidth={3}
+          strokeLinecap="round"
+        />,
+      )
+      items.push(
+        <circle
+          key={`c${i}`}
+          cx={x2}
+          cy={y2}
+          r={7 + r() * 6}
+          fill="none"
+          stroke={color}
+          strokeWidth={3}
+        />,
+      )
     }
     shapes = items
   } else if (variant === 'sun') {
@@ -50,7 +87,16 @@ export default function CoverArt({ seed, color, variant = 'tide', className, tit
     shapes = (
       <>
         {Array.from({ length: 16 }).map((_, i) => (
-          <circle key={i} cx={cx} cy={cy} r={60 + i * 55} fill="none" stroke={color} strokeOpacity={0.9 - i * 0.05} strokeWidth={i % 4 === 0 ? 10 : 3} />
+          <circle
+            key={i}
+            cx={cx}
+            cy={cy}
+            r={60 + i * 55}
+            fill="none"
+            stroke={color}
+            strokeOpacity={0.9 - i * 0.05}
+            strokeWidth={i % 4 === 0 ? 10 : 3}
+          />
         ))}
         <circle cx={cx} cy={cy} r={110} fill={color} />
       </>
@@ -60,12 +106,28 @@ export default function CoverArt({ seed, color, variant = 'tide', className, tit
       const cx = r() * W
       const cy = r() * H
       const rad = 120 + r() * 260
-      return <circle key={i} cx={cx} cy={cy} r={rad} fill={color} fillOpacity={0.15 + r() * 0.45} style={{ mixBlendMode: 'screen' }} />
+      return (
+        <circle
+          key={i}
+          cx={cx}
+          cy={cy}
+          r={rad}
+          fill={color}
+          fillOpacity={0.15 + r() * 0.45}
+          style={{ mixBlendMode: 'screen' }}
+        />
+      )
     })
   }
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className={className} role="img" aria-label={title ? `Illustration for ${title}` : 'Illustration'} preserveAspectRatio="xMidYMid slice">
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className={className}
+      role="img"
+      aria-label={title ? `Illustration for ${title}` : 'Illustration'}
+      preserveAspectRatio="xMidYMid slice"
+    >
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#0b1020" />

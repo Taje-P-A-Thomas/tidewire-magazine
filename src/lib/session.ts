@@ -14,15 +14,31 @@ import { addSessionToUser, generatePayloadCookie } from 'payload/shared'
 export async function signInAs(payload: Payload, userId: number | string): Promise<string> {
   const collectionConfig = payload.collections.users.config
   const req = await createLocalReq({}, payload)
-  const user = (await payload.db.findOne({ collection: 'users', req, where: { id: { equals: userId } } })) as
-    | (Record<string, unknown> & { id: number | string; email: string; collection?: string })
-    | null
+  const user = (await payload.db.findOne({
+    collection: 'users',
+    req,
+    where: { id: { equals: userId } },
+  })) as
+    (Record<string, unknown> & { id: number | string; email: string; collection?: string }) | null
   if (!user) throw new Error('User not found')
   user.collection = 'users'
   const { sid } = await addSessionToUser({ collectionConfig, payload, req, user: user as never })
-  const fieldsToSign = getFieldsToSign({ collectionConfig, email: user.email, sid, user: user as never })
-  const { token } = await jwtSign({ fieldsToSign, secret: payload.secret, tokenExpiration: collectionConfig.auth.tokenExpiration })
-  return generatePayloadCookie({ collectionAuthConfig: collectionConfig.auth, cookiePrefix: payload.config.cookiePrefix, token }) as string
+  const fieldsToSign = getFieldsToSign({
+    collectionConfig,
+    email: user.email,
+    sid,
+    user: user as never,
+  })
+  const { token } = await jwtSign({
+    fieldsToSign,
+    secret: payload.secret,
+    tokenExpiration: collectionConfig.auth.tokenExpiration,
+  })
+  return generatePayloadCookie({
+    collectionAuthConfig: collectionConfig.auth,
+    cookiePrefix: payload.config.cookiePrefix,
+    token,
+  }) as string
 }
 
 /** A long random password that is never stored or shown anywhere: these accounts sign in another way. */

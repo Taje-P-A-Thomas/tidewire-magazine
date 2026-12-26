@@ -17,7 +17,10 @@ export default function SavedList() {
   if (!list.length)
     return (
       <p className="empty">
-        Nothing saved yet. Tap the bookmark on any story to keep it here. <Link href="/" className="more">Browse top stories →</Link>
+        Nothing saved yet. Tap the bookmark on any story to keep it here.{' '}
+        <Link href="/" className="more">
+          Browse top stories →
+        </Link>
       </p>
     )
   return (
@@ -31,7 +34,10 @@ export default function SavedList() {
             </Link>
             <p className="muted">{s.dek}</p>
           </div>
-          <button className="pill pill-ghost" onClick={() => writeSaved(readSaved().filter((x) => x.slug !== s.slug))}>
+          <button
+            className="pill pill-ghost"
+            onClick={() => writeSaved(readSaved().filter((x) => x.slug !== s.slug))}
+          >
             Remove
           </button>
         </li>
