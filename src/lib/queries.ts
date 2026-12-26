@@ -4,6 +4,7 @@ import config from '@payload-config'
 import { draftMode } from 'next/headers'
 import { cache } from 'react'
 import type { Article, Author, Category } from '@/payload-types'
+import { likePattern, searchWords } from './search'
 
 export const payload = cache(async () => getPayload({ config }))
 
@@ -56,11 +57,11 @@ export async function getArticle(slug: string) {
 // Payload's own `like`. The story text is read straight from the Lexical JSON
 // (only its `text` leaves, never the JSON keys) in one indexed-size query.
 export async function searchArticles(q: string, limit = 30) {
-  const words = q.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 8)
+  const words = searchWords(q)
   if (!words.length) return []
   const p = await payload()
   const { sql } = await import('@payloadcms/db-postgres')
-  const esc = (w: string) => `%${w.replace(/[\\%_]/g, (c) => `\\${c}`)}%`
+  const esc = likePattern
   const perWord = words.map(
     (w) => sql`(
       a.title ILIKE ${esc(w)} OR a.dek ILIKE ${esc(w)}
