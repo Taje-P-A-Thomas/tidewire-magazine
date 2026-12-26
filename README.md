@@ -1,5 +1,7 @@
 # Tidewire — headless CMS magazine (concept)
 
+![CI](https://github.com/Taje-P-A-Thomas/tidewire-magazine/actions/workflows/ci.yml/badge.svg)
+
 **Tidewire** is a fictional Caribbean tech and culture magazine built by **Taje Thomas** to show a headless CMS with a fully custom front end. The magazine, its writers and every company in its stories are made up.
 
 **Live demo:** https://tidewire-magazine.vercel.app (the newsroom has a one-tap demo sign-in at /admin)
@@ -43,6 +45,11 @@ npm run dev             # site on :3000, CMS at /admin
 ```
 
 The first editor account: open `/admin` and use "Invited editor? Create your account" with an address listed in `EDITOR_EMAILS` (or "Sign in with Google", below). That option disappears once the newsroom has a real editor; after that the editor-in-chief adds people under Users.
+
+## Checks
+
+`npm test` runs the unit tests (access rules, Google sign-in checks, search, slugs, reading time, sample content) with no database or network; `npm run lint`, `npm run format:check` and `npm run typecheck` check the code.
+GitHub Actions runs all four on every push to main and every pull request; Vercel runs the production build.
 
 ## Sign in with Google (optional)
 
