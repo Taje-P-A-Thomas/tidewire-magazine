@@ -205,3 +205,5 @@ img, svg { display: block; max-width: 100%; }
 @media (max-width: 640px) { .story-actions { margin-left: 0; width: 100%; } .saved-list li { flex-direction: column; align-items: flex-start; } }
 .demo-cta { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; margin-top: .9rem; }
 .demo-cta .muted { font-size: .82rem; }
+.card-snippet { margin: .45rem 0 0; font-size: .9rem; color: var(--ink-2); border-left: 3px solid var(--accent, currentColor); padding-left: .6rem; }
+.card-snippet mark { background: color-mix(in oklab, var(--accent, #f5c518) 28%, transparent); color: inherit; border-radius: 2px; padding: 0 .1em; }
