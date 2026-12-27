@@ -64,3 +64,14 @@ test('initials take the first letters of the first two names', () => {
   assert.equal(initials('odette faure smith'), 'OF')
   assert.equal(initials('Kwame'), 'K')
 })
+
+test('dates can follow the reader’s language and time zone', () => {
+  // 03:30 UTC on 2 March is still 1 March in Jamaica and in Los Angeles, but 2 March in Paris.
+  const iso = '2027-03-02T03:30:00.000Z'
+  assert.equal(formatDate(iso), '1 Mar 2027')
+  assert.equal(formatDate(iso, 'en-US', 'America/Los_Angeles'), 'Mar 1, 2027')
+  assert.equal(formatDate(iso, 'fr-FR', 'Europe/Paris'), '2 mars 2027')
+  const now = Date.parse('2027-03-20T12:00:00.000Z')
+  assert.equal(timeAgo(iso, now, 'fr-FR', 'Europe/Paris'), '2 mars 2027')
+  assert.equal(timeAgo('2027-03-20T09:00:00.000Z', now), '3h ago')
+})

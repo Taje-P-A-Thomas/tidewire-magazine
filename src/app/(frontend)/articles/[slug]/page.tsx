@@ -12,6 +12,7 @@ import LivePreview from '@/components/LivePreview'
 import SaveButton from '@/components/SaveButton'
 import ListenButton from '@/components/ListenButton'
 import { formatDate, initials } from '@/lib/format'
+import LocalDate from '@/components/LocalDate'
 
 export const revalidate = 300
 
@@ -70,7 +71,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               {a.author.name}
             </Link>
             <p className="meta">
-              {formatDate(a.publishedAt)} · {a.readMinutes} min read
+              <LocalDate iso={a.publishedAt} initial={formatDate(a.publishedAt)} /> ·{' '}
+              {a.readMinutes} min read
               {a._status === 'draft' ? ' · Draft' : ''}
             </p>
           </div>

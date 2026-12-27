@@ -4,6 +4,7 @@ import ArticleCard from '@/components/ArticleCard'
 import Cover from '@/components/Cover'
 import Newsletter from '@/components/Newsletter'
 import { timeAgo } from '@/lib/format'
+import LocalDate from '@/components/LocalDate'
 
 export const revalidate = 300
 
@@ -44,7 +45,9 @@ export default async function Home() {
             </h1>
             <p className="lead-dek">{lead.dek}</p>
             <p className="meta">
-              By {lead.author.name} · {timeAgo(lead.publishedAt)} · {lead.readMinutes} min read
+              By {lead.author.name} ·{' '}
+              <LocalDate iso={lead.publishedAt} initial={timeAgo(lead.publishedAt)} ago /> ·{' '}
+              {lead.readMinutes} min read
             </p>
           </div>
         </article>

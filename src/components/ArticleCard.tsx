@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Cover from './Cover'
 import type { ArticleFull } from '@/lib/queries'
 import { timeAgo } from '@/lib/format'
+import LocalDate from './LocalDate'
 import SaveButton from './SaveButton'
 
 export default function ArticleCard({
@@ -47,7 +48,8 @@ export default function ArticleCard({
           </p>
         )}
         <p className="meta">
-          {a.author.name} · {timeAgo(a.publishedAt)} · {a.readMinutes ?? 3} min read
+          {a.author.name} · <LocalDate iso={a.publishedAt} initial={timeAgo(a.publishedAt)} ago /> ·{' '}
+          {a.readMinutes ?? 3} min read
         </p>
       </div>
     </article>

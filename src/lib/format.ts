@@ -1,22 +1,36 @@
-export function formatDate(iso?: string | null) {
+// The magazine's home style: British-English dates on Jamaica's clock. The browser switches to the
+// reader's own language and time zone after the page loads (see components/LocalDate.tsx).
+export const HOME_TAG = 'en-GB'
+export const HOME_ZONE = 'America/Jamaica'
+
+export function formatDate(
+  iso?: string | null,
+  tag: string = HOME_TAG,
+  timeZone: string = HOME_ZONE,
+) {
   if (!iso) return ''
-  return new Date(iso).toLocaleDateString('en-GB', {
+  return new Date(iso).toLocaleDateString(tag, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-    timeZone: 'America/Jamaica',
+    timeZone,
   })
 }
 
-export function timeAgo(iso?: string | null) {
+export function timeAgo(
+  iso?: string | null,
+  now: number = Date.now(),
+  tag: string = HOME_TAG,
+  timeZone: string = HOME_ZONE,
+) {
   if (!iso) return ''
-  const diff = Date.now() - new Date(iso).getTime()
+  const diff = now - new Date(iso).getTime()
   const h = Math.round(diff / 3600000)
   if (h < 1) return 'Just now'
   if (h < 24) return `${h}h ago`
   const d = Math.round(h / 24)
   if (d < 7) return `${d}d ago`
-  return formatDate(iso)
+  return formatDate(iso, tag, timeZone)
 }
 
 export function initials(name: string) {
