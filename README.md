@@ -66,3 +66,7 @@ The button stays hidden until these steps are done. Everything here is free.
 7. Redeploy (Deployments → ⋯ → Redeploy). "Sign in with Google" now shows on `/admin`.
 
 Only Google accounts whose verified email is in `EDITOR_EMAILS` can get in; the first sign-in creates the account.
+
+## Licence
+
+All rights reserved. Copyright (c) 2026 Tajé Pierre André Thomas. The code is published so people can read it; copying, modifying, distributing or using it needs his written permission. See [LICENSE](LICENSE).

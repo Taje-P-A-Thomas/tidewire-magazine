@@ -2,7 +2,7 @@
   "name": "tidewire-magazine",
   "version": "1.0.0",
   "description": "Tidewire: a concept Caribbean tech and culture magazine. Headless Payload CMS + custom Next.js front end. By Taje Thomas.",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
