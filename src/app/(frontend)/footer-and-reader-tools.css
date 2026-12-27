@@ -1,0 +1,209 @@
+/* Footer, responsive rules and reader tools. Loaded last (see layout.tsx). */
+/* Footer */
+.site-footer {
+  margin-top: 4rem;
+  border-top: 3px solid var(--ink);
+  padding: 2.5rem 0 3rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.3fr;
+  gap: 2rem;
+}
+.footer-grid a {
+  display: block;
+  margin: 0.25rem 0;
+}
+.footer-grid a:hover {
+  color: color-mix(in oklab, var(--accent), var(--mix-to) var(--ink-mix));
+}
+.footer-h {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  margin: 0 0 0.6rem;
+}
+
+@media (max-width: 960px) {
+  .lead-grid,
+  .two-col,
+  .newsletter,
+  .card-lg,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .popular {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .sections {
+    justify-content: flex-start;
+  }
+  .masthead {
+    padding: 1.1rem 0 0.6rem;
+  }
+  .article-body {
+    font-size: 1.1rem;
+  }
+  .nl-form {
+    flex-direction: column;
+  }
+  .writer-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .story-img {
+    aspect-ratio: 16/10;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.lead-grid > *,
+.two-col > *,
+.grid-3 > * {
+  min-width: 0;
+}
+.compact .card-sm {
+  flex-direction: column;
+}
+.compact .card-sm .card-media {
+  width: 100%;
+  aspect-ratio: 16/10;
+}
+@media (max-width: 640px) {
+  .topline > span:first-child {
+    font-size: 0.72rem;
+    max-width: 45%;
+  }
+}
+
+/* Reader tools */
+.story-actions {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.listen {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+.pill.is-saved {
+  background: color-mix(in oklab, var(--accent), #000 33%);
+  color: #fff;
+  border-color: transparent;
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.save-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+  flex-shrink: 0;
+}
+.save-icon:hover {
+  color: color-mix(in oklab, var(--accent), var(--mix-to) var(--ink-mix));
+}
+.save-icon.is-saved {
+  color: color-mix(in oklab, var(--accent), var(--mix-to) var(--ink-mix));
+  border-color: var(--accent);
+}
+.saved-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+.saved-list li {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.4rem;
+  border-radius: 14px;
+  background: var(--paper-2);
+  border-left: 4px solid var(--accent);
+}
+.saved-title {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 650;
+}
+.saved-title:hover {
+  color: color-mix(in oklab, var(--accent), var(--mix-to) var(--ink-mix));
+}
+.saved-list li > div {
+  display: block;
+  min-width: 0;
+}
+.saved-list .kicker {
+  display: block;
+  margin: 0 0 0.35rem;
+}
+.saved-list .saved-title {
+  display: block;
+}
+.saved-list .muted {
+  margin: 0.45rem 0 0;
+}
+@media (max-width: 640px) {
+  .story-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+  .saved-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.demo-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+.demo-cta .muted {
+  font-size: 0.82rem;
+}
+.card-snippet {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  border-left: 3px solid var(--accent, currentColor);
+  padding-left: 0.6rem;
+}
+.card-snippet mark {
+  background: color-mix(in oklab, var(--accent, #f5c518) 28%, transparent);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 0.1em;
+}
