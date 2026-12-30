@@ -8,9 +8,11 @@ import './styles.css'
 import './home.css'
 import './story.css'
 import './footer-and-reader-tools.css'
+import './reader-accounts.css'
 import { getCategories, getSite } from '@/lib/queries'
 import Ticker from '@/components/Ticker'
 import ThemeToggle from '@/components/ThemeToggle'
+import ReaderLink from '@/components/ReaderLink'
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -25,6 +27,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
   twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
+  alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Tidewire' }] } },
   title: { default: 'Tidewire — Caribbean tech & culture', template: '%s · Tidewire' },
   description:
     'Tidewire is a concept magazine about Caribbean technology and culture: a headless CMS (Payload) with a custom Next.js front end, built by Taje Thomas.',
@@ -87,6 +90,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <path d="M6 3h12v18l-6-4-6 4z" />
                 </svg>
               </Link>
+              <ReaderLink />
               <ThemeToggle />
               <Link href="/admin" className="pill pill-ghost">
                 Newsroom
@@ -155,6 +159,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   {c.name}
                 </Link>
               ))}
+              <a href="/feed.xml">RSS feed</a>
+              <Link href="/account">Reader account</Link>
             </div>
             <div>
               <p className="footer-h">How it’s built</p>

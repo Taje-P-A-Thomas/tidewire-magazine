@@ -159,3 +159,71 @@
   margin: 0;
   color: var(--theme-error-500, #b91c1c);
 }
+
+// Newsroom at a glance (dashboard, below the collection cards).
+.tw-stats {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 8px;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  a {
+    color: var(--theme-text);
+    text-decoration: underline;
+  }
+}
+
+.tw-stats-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem;
+    border-radius: 6px;
+    background: var(--theme-elevation-50);
+  }
+}
+
+.tw-stats-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.tw-stats-label,
+.tw-stats-lists span,
+.tw-stats-note {
+  color: var(--theme-elevation-650);
+  font-size: 0.85rem;
+}
+
+.tw-stats-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+
+  ol {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  li {
+    margin: 0.35rem 0;
+  }
+}

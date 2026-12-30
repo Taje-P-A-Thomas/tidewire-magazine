@@ -1,0 +1,225 @@
+/* Reader accounts, the newsletter form's states, and colour roles.
+   One "wire blue" (the sky accent darkened, 7.1:1 with white) is the main action everywhere;
+   green says saved or done, amber needs a look, red is only for errors and deleting; ink and
+   paper stay the calm neutrals. Every pair below passes WCAG AA in both themes. */
+:root {
+  --cta: #045e88;
+  --cta-hover: #034a6b;
+  --ok-ink: #166534;
+  --ok-bg: #dcfce7;
+  --warn-ink: #92400e;
+  --warn-bg: #fef3c7;
+  --err-ink: #b91c1c;
+  --err-bg: #fee2e2;
+}
+[data-theme='dark'] {
+  --ok-ink: #86efac;
+  --ok-bg: #12261a;
+  --warn-ink: #fcd34d;
+  --warn-bg: #2a2312;
+  --err-ink: #fca5a5;
+  --err-bg: #2a1414;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--cta);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--cta-hover);
+}
+.btn-primary:disabled {
+  background: var(--paper-2);
+  color: var(--ink-2);
+  cursor: not-allowed;
+}
+.pill.btn-danger {
+  background: var(--err-ink);
+  color: var(--paper);
+}
+.note {
+  margin: 0.6rem 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+.note-success {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+.note-pending {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+.note-error {
+  background: var(--err-bg);
+  color: var(--err-ink);
+}
+.small {
+  font-size: 0.82rem;
+}
+.reader-grid {
+  display: grid;
+  gap: 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
+  padding-bottom: 3rem;
+}
+.reader-card {
+  max-width: 460px;
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+}
+.reader-grid .reader-card {
+  max-width: none;
+}
+.reader-name {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  margin: 0.2rem 0;
+}
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin-bottom: 1.2rem;
+  border-radius: 999px;
+  background: var(--paper-2);
+}
+.segmented button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.segmented button[aria-selected='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+.reader-form {
+  display: grid;
+  gap: 0.9rem;
+}
+.reader-form label:not(.check) {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.reader-form input:not([type='checkbox']):not([type='radio']) {
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.reader-form fieldset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+  margin: 0;
+}
+.reader-form fieldset:disabled {
+  color: var(--ink-2);
+}
+.reader-form legend {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0 0.3rem;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cta);
+}
+.reader-or {
+  margin: 1rem 0 0.6rem;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.reader-demo {
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+}
+.reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.reader-actions .pill {
+  min-height: 44px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--cta);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+/* Newsletter band (dark in light mode, light in dark mode). */
+.nl-form {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.nl-form button {
+  min-height: 44px;
+}
+.nl-form button:disabled {
+  opacity: 0.8;
+  cursor: progress;
+}
+.nl-as {
+  flex: 1;
+  margin: 0;
+}
+.newsletter .nl-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #fca5a5;
+  opacity: 1;
+}
+[data-theme='dark'] .newsletter .nl-error {
+  color: #b91c1c;
+}
+.nl-note {
+  font-weight: 400;
+  opacity: 0.85;
+}
+.nl-link {
+  text-decoration: underline;
+}

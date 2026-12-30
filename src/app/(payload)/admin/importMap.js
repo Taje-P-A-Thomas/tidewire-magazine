@@ -22,6 +22,7 @@ import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997e
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { default as default_d24344c6a4052bee992664984c19d4c1 } from '../../../components/admin/DemoBanner'
+import { default as default_47e94c4a986b4720965b3f6fcdd0b1f6 } from '../../../components/admin/NewsroomStats'
 import { default as default_d6c3630b916932ba9f7b33fa57ae89e5 } from '../../../components/admin/LoginExtras'
 import { default as default_2d60a13cfffe9d073c1be3f9ec697be4 } from '../../../components/admin/LoginNotice'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -53,6 +54,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/components/admin/DemoBanner#default": default_d24344c6a4052bee992664984c19d4c1,
+  "/components/admin/NewsroomStats#default": default_47e94c4a986b4720965b3f6fcdd0b1f6,
   "/components/admin/LoginExtras#default": default_d6c3630b916932ba9f7b33fa57ae89e5,
   "/components/admin/LoginNotice#default": default_2d60a13cfffe9d073c1be3f9ec697be4,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,

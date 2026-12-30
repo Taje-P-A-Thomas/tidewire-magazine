@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { readerApi } from '@/lib/readerClient'
 
 export type SavedStory = {
   slug: string
@@ -24,7 +25,42 @@ export const writeSaved = (list: SavedStory[]) => {
   window.dispatchEvent(new Event('tw-saved'))
 }
 
-// Bookmark a story for later. Kept in this browser only; no account needed.
+/** Signed in, the account's list (on the server) replaces this browser's copy. */
+export async function syncSavedFromAccount() {
+  try {
+    const local = readSaved()
+    // First sign-in on this browser: bring the stories saved here over to the account.
+    const res = local.length
+      ? await readerApi<{ saves: SavedStory[] }>('/api/reader/saves', {
+          body: { merge: local.map((s) => ({ slug: s.slug, savedAt: s.savedAt })) },
+        })
+      : await readerApi<{ saves: SavedStory[] }>('/api/reader/saves')
+    writeSaved(res.saves)
+    localStorage.setItem(KEY + '-synced', '1')
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** Signed out: forget the account's list on this browser. */
+export function clearSavedAfterSignOut() {
+  if (localStorage.getItem(KEY + '-synced')) {
+    localStorage.removeItem(KEY + '-synced')
+    writeSaved([])
+  }
+}
+
+const synced = () => {
+  try {
+    return localStorage.getItem(KEY + '-synced') === '1'
+  } catch {
+    return false
+  }
+}
+
+// Bookmark a story for later. Kept in this browser, and on the reader's account when signed in
+// (so the list follows them to any device). If the account can't be reached it stays here.
 export default function SaveButton({
   story,
   compact,
@@ -51,6 +87,14 @@ export default function SaveButton({
         ? list.filter((s) => s.slug !== story.slug)
         : [{ ...story, savedAt: Date.now() }, ...list],
     )
+    if (synced()) {
+      const call = saved
+        ? readerApi(`/api/reader/saves?slug=${encodeURIComponent(story.slug)}`, {
+            method: 'DELETE',
+          })
+        : readerApi('/api/reader/saves', { body: { slug: story.slug } })
+      call.catch(() => {})
+    }
   }
 
   return (

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { readerApi } from '@/lib/readerClient'
 import { readSaved, writeSaved, type SavedStory } from './SaveButton'
 
 export default function SavedList() {
@@ -36,7 +37,14 @@ export default function SavedList() {
           </div>
           <button
             className="pill pill-ghost"
-            onClick={() => writeSaved(readSaved().filter((x) => x.slug !== s.slug))}
+            aria-label={`Remove “${s.title}”`}
+            onClick={() => {
+              writeSaved(readSaved().filter((x) => x.slug !== s.slug))
+              if (localStorage.getItem('tw-saved-synced'))
+                readerApi(`/api/reader/saves?slug=${encodeURIComponent(s.slug)}`, {
+                  method: 'DELETE',
+                }).catch(() => {})
+            }}
           >
             Remove
           </button>

@@ -29,6 +29,7 @@ export default buildConfig({
       header: ['/components/admin/DemoBanner'],
       beforeLogin: ['/components/admin/LoginNotice'],
       afterLogin: ['/components/admin/LoginExtras'],
+      afterDashboard: ['/components/admin/NewsroomStats'],
     },
     livePreview: {
       collections: ['articles'],
