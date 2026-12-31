@@ -6,6 +6,20 @@
 
 **Live demo:** https://tidewire-magazine.vercel.app (the newsroom has a one-tap demo sign-in at /admin)
 
+## Screenshots
+
+From the live web version, December 2026.
+
+| Home                                                                                      | Story page                                                              |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| ![Front page with the live ticker, lead story and top stories](docs/screenshots/home.jpg) | ![Story page with Listen, Save and Share](docs/screenshots/article.jpg) |
+| Front page with the live ticker, lead story and top stories                               | Story page with Listen, Save and Share                                  |
+
+| Account                                                                                     |
+| ------------------------------------------------------------------------------------------- |
+| ![Reader account (demo): synced saves and newsletter choices](docs/screenshots/account.jpg) |
+| Reader account (demo): synced saves and newsletter choices                                  |
+
 ## What it shows
 
 - **Headless CMS, self-hosted.** Payload CMS 3 runs inside the same Next.js app. Editors work at `/admin`; the public site reads content through Payload's Local API, and the same content is available over REST (`/api/articles`) and GraphQL (`/api/graphql`).
