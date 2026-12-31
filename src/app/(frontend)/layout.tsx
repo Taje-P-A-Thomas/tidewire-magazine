@@ -13,6 +13,7 @@ import { getCategories, getSite } from '@/lib/queries'
 import Ticker from '@/components/Ticker'
 import ThemeToggle from '@/components/ThemeToggle'
 import ReaderLink from '@/components/ReaderLink'
+import TodayDate from '@/components/TodayDate'
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -39,13 +40,6 @@ const themeScript = `try{var t=localStorage.getItem('tw-theme');if(!t){t=matchMe
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [categories, site, draft] = await Promise.all([getCategories(), getSite(), draftMode()])
-  const today = new Date().toLocaleDateString('en-GB', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'America/Jamaica',
-  })
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -63,7 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         )}
         <header className="site-header">
           <div className="topline wrap">
-            <span>{today}</span>
+            <TodayDate />
             <span className="topline-right">
               <Link href="/search" className="icon-btn" aria-label="Search">
                 <svg

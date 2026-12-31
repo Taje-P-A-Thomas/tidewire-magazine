@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { lexicalToPlain, readMinutesFor } from '../src/lib/text.ts'
-import { formatDate, initials, timeAgo } from '../src/lib/format.ts'
+import { formatDate, formatToday, initials, timeAgo } from '../src/lib/format.ts'
 import { toLexical } from '../src/seed/lexical.ts'
 
 test('lexicalToPlain reads only text leaves and tidies spaces', () => {
@@ -74,4 +74,13 @@ test('dates can follow the reader’s language and time zone', () => {
   const now = Date.parse('2027-03-20T12:00:00.000Z')
   assert.equal(timeAgo(iso, now, 'fr-FR', 'Europe/Paris'), '2 mars 2027')
   assert.equal(timeAgo('2027-03-20T09:00:00.000Z', now), '3h ago')
+})
+
+test('formatToday writes the masthead date in the given language and time zone', () => {
+  // 03:00 UTC on 1 January is still 31 December in Kingston, and already 1 January in London.
+  const t = Date.parse('2027-01-01T03:00:00Z')
+  // Whether en-GB puts a comma after the weekday depends on the ICU version.
+  assert.match(formatToday(t), /^Thursday,? 31 December 2026$/)
+  assert.match(formatToday(t, 'en-GB', 'Europe/London'), /^Friday,? 1 January 2027$/)
+  assert.equal(formatToday(t, 'en-US', 'America/New_York'), 'Thursday, December 31, 2026')
 })

@@ -41,3 +41,18 @@ export function initials(name: string) {
     .join('')
     .toUpperCase()
 }
+
+/** The masthead date line, such as "Thursday, 31 December 2026" in en-GB. */
+export function formatToday(
+  now: number = Date.now(),
+  tag: string = HOME_TAG,
+  timeZone: string = HOME_ZONE,
+) {
+  return new Date(now).toLocaleDateString(tag, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone,
+  })
+}
