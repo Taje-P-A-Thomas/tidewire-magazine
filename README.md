@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/Taje-P-A-Thomas/tidewire-magazine/actions/workflows/ci.yml/badge.svg)
 
-**Tidewire** is a fictional Caribbean tech and culture magazine built by **Taje Thomas** to show a headless CMS with a fully custom front end. The magazine, its writers and every company in its stories are made up.
+**Tidewire** is a fictional Caribbean tech and culture magazine built to show a headless CMS with a fully custom front end. The magazine, its writers and every company in its stories are made up. Designed and Developed by Tajé Pierre André Thomas.
 
 **Live demo:** https://tidewire-magazine.vercel.app (the newsroom has a one-tap demo sign-in at /admin)
 

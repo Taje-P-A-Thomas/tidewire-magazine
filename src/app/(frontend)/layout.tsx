@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Tidewire' }] } },
   title: { default: 'Tidewire — Caribbean tech & culture', template: '%s · Tidewire' },
   description:
-    'Tidewire is a concept magazine about Caribbean technology and culture: a headless CMS (Payload) with a custom Next.js front end, built by Taje Thomas.',
+    'Tidewire is a concept magazine about Caribbean technology and culture: a headless CMS (Payload) with a custom Next.js front end. Designed and Developed by Tajé Pierre André Thomas.',
 }
 
 export const viewport: Viewport = { themeColor: '#f6f3ec' }
@@ -143,7 +143,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </p>
               <p className="muted">
                 A concept magazine. Tidewire, its writers and the companies in its stories are
-                fictional. Designed and built by Taje Thomas.
+                fictional. Designed and Developed by Tajé Pierre André Thomas.
               </p>
             </div>
             <div>
